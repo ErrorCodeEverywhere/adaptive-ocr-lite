@@ -9,6 +9,7 @@ from . import __version__
 
 
 def parser():
+    from .imaging import TARGETS
     root = argparse.ArgumentParser(prog="adaptive-ocr-lite", description="Local OCR enhancement and text review")
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="action", required=True)
@@ -17,10 +18,13 @@ def parser():
     prepare = commands.add_parser("prepare", help="enhance an image, without OCR")
     prepare.add_argument("image")
     prepare.add_argument("output", help="new PNG file")
+    prepare.add_argument("--engine", choices=TARGETS, default="other",
+                         help="target for the PNG preset only; no OCR runs")
     read = commands.add_parser("read", help="read with an installed OCR engine")
     read.add_argument("image")
     for command in (prepare, read):
-        command.add_argument("--mode", choices=("standard", "original", "sharp", "large", "light"), default="standard")
+        command.add_argument("--mode", choices=("auto", "standard", "original", "sharp", "large", "light"),
+                             default="auto", help="auto fits the preset to the image (default), or choose a fixed mode")
     read.add_argument("--engine", choices=("windows", "rapidocr"), default="windows")
     read.add_argument("--language", default="en-US", help="installed Windows language tag")
     read.add_argument("--python", help="absolute path to a trusted RapidOCR Python executable")
@@ -65,9 +69,11 @@ def run(opt):
         _out(windows_languages())
         return
     if opt.action in ("read","prepare"):
-        from . import load_image, enhance, save_png, read_images
+        from . import load_image, enhance, save_png, read_images, resolve_mode, windows_max_dimension
         source = load_image(opt.image)
-        view = source if opt.mode == "original" else enhance(source, opt.mode)
+        limit = windows_max_dimension() if opt.action == "read" and opt.engine == "windows" else None
+        mode = resolve_mode(source.size, opt.engine, opt.mode, max_side=limit)
+        view = source if mode == "original" else enhance(source, mode)
         if opt.action == "prepare":
             save_png(view,opt.output)
             return
@@ -75,7 +81,7 @@ def run(opt):
             raise ValueError("--python and --module apply only to RapidOCR")
         pair = [source,view] if opt.compare and view is not source else [view]
         result = read_images(pair, opt.engine, opt.language, opt.python, opt.module)
-        _out({"engine":opt.engine, "mode":opt.mode, "original":result[0], "result":result[-1]}
+        _out({"engine":opt.engine, "mode":mode, "original":result[0], "result":result[-1]}
              if opt.compare else result[0], opt.output)
         return
     from . import Words, apply, extract_text, read_text

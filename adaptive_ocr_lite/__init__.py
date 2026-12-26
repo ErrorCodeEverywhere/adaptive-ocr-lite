@@ -3,7 +3,7 @@ import os
 import sys
 from pathlib import Path
 
-__version__ = "0.3.0"
+__version__ = "1.0.0"
 
 
 def data_dir():
@@ -19,6 +19,8 @@ _exports = {
     "Words": "words", "Suggestion": "words", "apply": "words",
     "read_text": "formats", "extract_text": "formats",
     "load_image": "imaging", "enhance": "imaging", "save_png": "imaging",
+    "resolve_mode": "imaging", "preferred_mode": "imaging",
+    "windows_max_dimension": "readers",
     "windows_languages": "readers", "read_images": "readers", "copy_image": "readers",
 }
 __all__ = list(_exports) + ["data_dir", "__version__"]

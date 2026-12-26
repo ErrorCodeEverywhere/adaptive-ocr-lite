@@ -1,10 +1,20 @@
-# Adaptive OCR Corrector Lite 0.3.0
+# Adaptive OCR Corrector Lite 1.0.0
 
-[English](README.md) · [下载文件](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) · [版本记录](CHANGELOG.md) · [许可条款](LICENSE)
+[English](README.md) · [下载文件](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) · [版本记录](CHANGELOG.md) · [许可条款](LICENSE)
 
 把小字截图放大后交给常用的 OCR，或直接粘贴识别结果，逐项检查错字。第一次打开时，可以用内置示例试试，不需要准备图片或安装 OCR 引擎。
 
 **安装与启动** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [已安装，直接打开](#以后怎么打开)
+
+## 直接使用自动推荐
+
+选择你已经在用的 OCR，把「小字增强」留在 **自动推荐**，然后打开图片。Windows OCR 和 RapidOCR 可直接点 **识别并对照**。PaddleOCR、Tesseract.js 和其他 OCR 只用于选择图片处理方式，请点 **导出 PNG**，再交给原来的工具识别。Lite 不会安装或切换引擎。
+
+- 自动推荐只看目标引擎和图片宽高。Tesseract.js 从 4× 轻锐化开始，其他目标从 3× 标准开始。放大后超出尺寸限制时，本图会临时改用较小倍率，必要时保留原图。PaddleOCR 的自动档还会把增强图长边控制在 4,000 像素内。
+- 下拉菜单上方会显示本图实际使用的模式。可随时手选其他模式，或选回自动推荐。桌面版正常退出时分别保存每个目标的偏好。换图后会重新计算，临时降档不会覆盖偏好。更改设置后请再次点 **识别并对照** 才能更新读数。
+- 0.3.0 保存的模式只沿用到上次选中的引擎。若希望该引擎也自动选择，请选一次 **自动推荐**。命令行和 Python 库不读取桌面偏好。
+
+> 下方图表记录的是 0.3.0 的单模式对比。每行最高分是事后统计的结果。自动推荐只处理一次增强图，无法保证总是选中最高分。
 
 ## 同一个 OCR，用 Lite 前后能多认出多少文字？
 
@@ -12,7 +22,7 @@
 
 ![同一引擎原生识别与 Lite 最佳模式的命中率，每组 172 项。原尺寸下 Windows OCR 从 73.84% 到 86.05%，RapidOCR 从 93.02% 到 95.35%，PaddleOCR 从 95.35% 到 96.51%，Tesseract.js 从 43.60% 到 81.40%。缩至 75% 后依次为 18.02% 到 68.60%、91.86% 到 93.60%、90.12% 到 92.44%、17.44% 到 74.42%。](docs/results/comparison-zh.svg)
 
-我们在 15 张软件截图中预先选定 172 个英文词或短语，按整图识别结果中能完整找到的比例计分。每行用同一个引擎和同一尺寸的输入图。右侧列出这批图上表现最好的模式，并列时全部列出。实际使用时需要自己选择模式。
+我们在 15 张软件截图中预先选定 172 个英文词或短语，按整图识别结果中能完整找到的比例计分。每行用同一个引擎和同一尺寸的输入图。右侧列出这批图上表现最好的模式，并列时全部列出。可以手动指定其中任何一种模式。
 
 <details>
 <summary>展开对比原生 OCR 和 Lite 的全部四种增强模式</summary>
@@ -61,7 +71,9 @@ Lite 能直接调用 Windows OCR 和已安装的 RapidOCR。使用 PaddleOCR 或
 
 ## 安装并打开图形界面
 
-只看自己电脑对应的部分。首次安装需要联网，不用安装 Git、下载源码或编写程序。下面的命令会在你的个人文件夹里创建独立的 `ocr-lite-env` 文件夹，从 GitHub 下载 0.3.0、校验安装包并安装所需组件。
+**从 0.3.0 升级**请先关闭 Lite。若上次使用了下方的安装步骤，只需在相应系统的终端重新运行安装包命令，再打开应用。原来的词库会保留。
+
+只看自己电脑对应的部分。首次安装需要联网，不用安装 Git、下载源码或编写程序。下面的命令会在你的个人文件夹里创建独立的 `ocr-lite-env` 文件夹，从 GitHub 下载 1.0.0、校验安装包并安装所需组件。
 
 建议使用仍受维护的 Python 版本。**一次复制一行**，粘贴后按回车，等它执行完再输入下一行。每个命令框右上角都有复制按钮。下载命令即使显示成几行，也要完整复制。使用时先不要关闭终端。如果看到报错，请先看[常见问题](#常见问题)。
 
@@ -80,7 +92,7 @@ python -m venv "$HOME\ocr-lite-env"
 **安装 Lite**
 
 ```powershell
-& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **打开图形界面**
@@ -114,7 +126,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 **安装 Lite**
 
 ```sh
-"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **打开图形界面**
@@ -140,7 +152,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 **安装 Lite**
 
 ```sh
-"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **打开图形界面**
@@ -149,7 +161,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
 ```
 
-[GitHub Actions 实测](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/runs/51932536687)已在 macOS 15 的 Intel 和 Apple 芯片环境中完成 Lite 安装、首次启动、示例校对和再次启动。测试使用已配好 Tk 的 Python，未测试手动安装 Python 的步骤。
+如需检查图形界面，运行 `python3 -m tkinter`。看到测试窗口后关闭它，再启动 Lite。可在 [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/workflows/verify.yml) 查看 macOS 的自动化测试记录。
 
 ## 以后怎么打开
 
@@ -172,7 +184,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 
 1. 点击右侧「文字校对」面板的 **试用示例**。如果显示英文，点右上角 **简体中文**。
 2. 勾选 `docurnent → document`，点击 **应用勾选项**，看看第一句有没有变化。再点 **撤销**，就能恢复原文。这一步不需要语言包或识别模型。
-3. 要处理自己的文字，点 **粘贴文字** 或 **导入**。要给现有 OCR 准备图片，点 **打开图片**，先用 **3× 放大 · 标准**，再点 **导出 PNG**，把保存的图片交给常用的 OCR。
+3. 要处理自己的文字，点 **粘贴文字** 或 **导入**。要给现有 OCR 准备图片，点 **打开图片**，选择目标 OCR 和 **自动推荐**，再点 **导出 PNG**，把保存的图片交给常用的 OCR。
 
 **直接从图片识别文字需要 OCR 引擎。** 在 Windows 上选择 **Windows OCR** 和图片中文字对应的语言，点击 **识别并对照**，在编辑区上方切换 **原图读数** 和 **增强读数**。两份草稿分别保留，退出前请分别另存。Linux 和 macOS 可以使用[已有的 RapidOCR](#限制与隐私) 直接识别。安装图形界面不会自动安装 RapidOCR 或下载模型。
 
@@ -184,7 +196,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 | Windows 找不到 `python` | 试试 `py --version`。如果能显示合适版本，只将安装命令的第一行换成 `py -m venv "$HOME\ocr-lite-env"`。 |
 | 提示缺少 `tkinter`、`_tkinter` 或 `ensurepip` | 先按上面对应系统的步骤补装 Python、Tk 或 venv。用 `python -m tkinter`（Windows）或 `python3 -m tkinter`（Linux、macOS）检查，弹出小测试窗口即说明 Tk 可用。关掉小窗口，再执行三行安装命令。 |
 | 提示 `No module named adaptive_ocr_lite`、启动路径不存在或缺少依赖 | 重新执行本系统安装步骤，特别是包含方括号的完整下载命令。以后请使用上面写明的完整路径，不用单独激活环境。 |
-| 下载失败 | 检查能否打开 [GitHub 发布页](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) 和 [PyPI 依赖源](https://pypi.org/)。Mac 用户请检查证书安装步骤。如果提示哈希不符，请停止安装，核对发布页的校验清单。 |
+| 下载失败 | 检查能否打开 [GitHub 发布页](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) 和 [PyPI 依赖源](https://pypi.org/)。Mac 用户请检查证书安装步骤。如果提示哈希不符，请停止安装，核对发布页的校验清单。 |
 | **识别并对照** 是灰色的 | 先打开一张图片。Windows OCR 需要系统已安装对应的 OCR 语言包。其他系统可选择 **RapidOCR → 设置** 配置已有环境，也可以使用 **导出 PNG** 和 **粘贴文字**。 |
 
 Windows 直接识别受[微软桌面应用包身份要求](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr)影响。能打开图形界面不代表每台电脑都支持 Windows OCR。
@@ -194,7 +206,7 @@ Windows 直接识别受[微软桌面应用包身份要求](https://learn.microso
 - 可拖入图片或粘贴截图。**放大查看** 只改变预览，不改变送给 OCR 的图片。Windows 还可直接复制处理后的图片。放大有时也会让原本正确的字出错，编号、单位、负号和小数点请对照原图。
 - 可导入 UTF-8 TXT、PaddleOCR JSON、RapidOCR JSON、Umi-OCR JSON 或 Tesseract 逐词 TSV。结构化导入只提取文字，忽略坐标和置信度。
 - 选中错词，点 **记住纠错**，输入正确写法并保存词库。个人词条优先，星号标记个人建议。删除词条需在 **管理词库** 中删除并保存，撤销文字不会删除词条。
-- 旧版用户先导出 TSV，再在新版导入。新版不自动读取旧设置。个人词库和偏好以明文保存在 Windows 的本地应用数据目录 `AdaptiveOCRLitePy`、macOS 的 `~/Library/Application Support/AdaptiveOCRLite`，或 Linux 的 `XDG_CONFIG_HOME`（默认 `~/.config`）下的 `adaptive-ocr-lite`。请勿存入敏感信息。
+- 从旧桌面程序迁移词库时，可手动导入 TSV。个人词库和偏好以明文保存在 Windows 的本地应用数据目录 `AdaptiveOCRLitePy`、macOS 的 `~/Library/Application Support/AdaptiveOCRLite`，或 Linux 的 `XDG_CONFIG_HOME`（默认 `~/.config`）下的 `adaptive-ocr-lite`。请勿存入敏感信息。
 
 ## Python 库与命令行
 
@@ -207,14 +219,14 @@ Windows 直接识别受[微软桌面应用包身份要求](https://learn.microso
 | 图形界面 | `python -m pip install ".[desktop]"` |
 | 图形界面及 Windows OCR | `python -m pip install ".[desktop,windows]"` |
 
-如果使用本地 wheel，可把点号换成文件路径，例如 `python -m pip install "./adaptive_ocr_lite-0.3.0-py3-none-any.whl[image]"`。
+如果使用本地 wheel，可把点号换成文件路径，例如 `python -m pip install "./adaptive_ocr_lite-1.0.0-py3-none-any.whl[image]"`。
 
 ### Python 示例
 
 ```python
 from adaptive_ocr_lite import Words, apply, enhance, save_png
 
-view = enhance("input.png", mode="standard")
+view = enhance("input.png", mode="auto", engine="tesseract")
 save_png(view, "prepared.png")
 
 terms = Words()
@@ -243,11 +255,13 @@ text = read_text("existing.json")
 
 ### 命令行
 
+命令行的 `--mode` 默认是 `auto`，可用 `--mode standard` 固定三倍放大。`prepare --engine` 只指定目标，可选 `windows`、`rapidocr`、`paddleocr`、`tesseract`、`other`。`read` 仅支持前两者，`--compare` 的 `mode` 显示实际档位。手动指定的倍率超限时，命令行和库会明确报错。
+
 以下示例假定你已在当前 Python 环境安装 Lite。如果使用前面的桌面安装方式，请将每行开头的 `python` 换成 PowerShell 的 `& "$HOME\ocr-lite-env\Scripts\python.exe"` 或终端的 `"$HOME/ocr-lite-env/bin/python"`。
 
 ```sh
 python -m adaptive_ocr_lite --help
-python -m adaptive_ocr_lite prepare input.png output.png --mode standard
+python -m adaptive_ocr_lite prepare input.png output.png --engine tesseract --mode auto
 python -m adaptive_ocr_lite languages
 python -m adaptive_ocr_lite read input.png --engine windows --language en-US --compare
 python -m adaptive_ocr_lite read input.png --engine rapidocr --python /opt/ocr/bin/python --compare
@@ -264,6 +278,10 @@ python -m adaptive_ocr_lite forget docurnent --dictionary my-terms.tsv
 - 倍率 `original` 原图、`large` 两倍、`standard` 三倍、`sharp` 四倍锐化、`light` 四倍轻锐化。增强图带白边。单图最多 1,600 万像素、文件 64 MB。库和 CLI 对超限倍率报错。读入静态图或第一帧。预处理无法恢复所有模糊笔画。
 - OCR 输出文件上限 4 MB。个人词库为 UTF-8 TSV，每行「原词 + 一个制表符 + 正确写法」，最多 1,000 条。每词最多 48 个 UTF-16 单元，允许字母、汉字、组合符号和内部空格。英文区分大小写。连续汉字间的空格会被容忍。最多显示 200 条建议。对代码和标识符的保护可能漏检。
 - RapidOCR 3.x 需要用户已有的可信 Python 环境。一般只需指定解释器。若安装目录分离，可在设置或 CLI 的 `--module` 指定包内 rapidocr/__init__.py。其 models 目录中名称含 det、cls、rec 的 ONNX 文件应各有一个。每组最多两张图，共用一次进程和模型加载，超时 90 秒。Lite 不自动安装或下载模型。第三方进程会收到图像，不能将其当作网络沙箱。只用可信环境。系统剪贴板可能保留操作记录。
+
+## 维护范围
+
+Lite 1.0 是稳定版。现有功能已冻结，后续维护聚焦于兼容性和严重问题修复。
 
 ## 授权范围
 

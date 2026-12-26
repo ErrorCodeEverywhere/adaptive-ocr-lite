@@ -14,12 +14,14 @@ from tkinter import filedialog, messagebox, ttk
 from PIL import Image, ImageGrab, ImageTk
 
 from . import (__version__, Words, apply, copy_image, data_dir, enhance, load_image,
-               read_images, read_text, save_png, windows_languages)
+               preferred_mode, read_images, read_text, resolve_mode, save_png,
+               windows_languages, windows_max_dimension)
 from .gui_helpers import (BG, FONT, INK, LINE, MUTED, PAPER, TEAL, Suggestions, Zoom,
                           center, label, scrollbars, style_window, wrap_label)
+from .imaging import TARGETS as ENGINES
 
 TITLE = "Adaptive OCR Corrector Lite"
-MODES = ("original", "standard", "sharp", "large", "light")
+MODES = ("auto", "original", "standard", "sharp", "large", "light")
 EXAMPLE = ("The docurnent contains equiprnent information.\nPlease check the systern settings.\n"
            "设备检査记录  AX-010   -2.5 mV\nint docurnent = 42;")
 
@@ -52,7 +54,16 @@ def _local_reader(python, module):
         Path(module).name == "__init__.py" and Path(module).parent.name == "rapidocr" and local(module)))
 
 
-def _prepare(image, mode):
+def _mode_preferences(settings, engine):
+    saved = settings.get("modes")
+    if not isinstance(saved, dict):
+        # v0.3 stored a single preference. Only apply it to its last selected reader.
+        saved = {engine: settings.get("mode")} if settings.get("engine") == engine else {}
+    return {key: saved[key] if saved.get(key) in MODES else "auto" for key in ENGINES}
+
+
+def _prepare(image, mode, engine="other", max_side=None):
+    mode = resolve_mode(image.size, engine, mode, max_side=max_side, fallback=True)
     while True:
         try:
             return enhance(image, mode), mode
@@ -95,6 +106,9 @@ class Desktop:
         self.basic = tk.BooleanVar(root, settings.get("basic") is not False)
         self.show = tk.BooleanVar(root, False)
         self.image = self.processed = self.photo = None
+        self.actual_mode = None
+        self.exceeds_reader = False
+        self.reading_profile = None
         self.busy = False
         self.ocr = False
         self.drafts, self.dirty = [""], [False]
@@ -121,9 +135,12 @@ class Desktop:
         if langs:
             preferred = settings.get("language")
             self.language.set(preferred if preferred in langs else "en-US" if "en-US" in langs else langs[0])
-        self.engine.current(int(settings.get("engine") == "rapidocr"))
-        mode = settings.get("mode", "standard")
-        self.translate(MODES.index(mode) if mode in MODES else 1)
+        engine = settings.get("engine")
+        if engine not in ENGINES:
+            engine = "windows"
+        self.modes = _mode_preferences(settings, engine)
+        self.engine.current(ENGINES.index(engine))
+        self.translate(MODES.index(self.modes[engine]))
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<Destroy>", self._destroyed, add="+")
         root.report_callback_exception = lambda cls, error, tb: self.warn(error)
@@ -208,18 +225,21 @@ class Desktop:
         self._caption(show, "预览增强图", "Preview result").pack(side="right")
         self._action(row, "zoom", "放大查看", "Zoom", self.zoom,
                      padding=(7, 2)).pack(side="right", padx=8)
-        self._caption(label(panel, color=MUTED, px=13), "小字增强", "Small text").grid(
-            row=3, column=0, sticky="ew", pady=(0, 5))
+        row = self._row(panel, 3, (0, 5))
+        self._caption(label(row, color=MUTED, px=13), "小字增强", "Small text").pack(side="left")
+        self.mode_status = label(row, color=TEAL, px=13, bold=True)
+        self.mode_status.pack(side="right")
         self.scale = _combo(panel, 16)
         self.scale.grid(row=4, column=0, sticky="ew")
         self.scale.bind("<<ComboboxSelected>>", lambda _: self.refresh())
         row = self._row(panel, 5, 10)
         row.columnconfigure(0, weight=1)
-        self.engine = _combo(row, 12, ("Windows OCR", "RapidOCR"))
+        self.engine = _combo(row, 12, ("Windows OCR", "RapidOCR", "PaddleOCR", "Tesseract.js", "Other OCR"))
         self.engine.grid(row=0, column=0, sticky="ew")
-        self.engine.bind("<<ComboboxSelected>>", lambda _: self.display())
+        self.engine.bind("<<ComboboxSelected>>", self.change_engine)
         self.language = _combo(row, 9)
         self.language.grid(row=0, column=1, sticky="ew", padx=(8, 0))
+        self.language.bind("<<ComboboxSelected>>", lambda _: self.display())
         self._action(row, "setup", "设置", "Setup", self.settings, padding=(9, 5)).grid(
             row=0, column=2, padx=(8, 0))
         row = self._row(panel, 6)
@@ -295,11 +315,15 @@ class Desktop:
     def translate(self, index):
         for widget, captions in self.captions.items():
             widget.configure(text=self.t(*captions))
+        engine_index = self.engine.current()
+        self.engine.configure(values=self.t(
+            ("Windows OCR", "RapidOCR", "PaddleOCR · 仅导出", "Tesseract.js · 仅导出", "其他 OCR · 仅导出"),
+            ("Windows OCR", "RapidOCR", "PaddleOCR · Export only", "Tesseract.js · Export only", "Other OCR · Export only")))
+        self.engine.current(engine_index)
         self.scale.configure(values=self.t(
-            ("原图 · 不处理", "3× 放大 · 标准", "4× 放大 + 锐化", "2× 放大 · 大图", "4× 放大 · 轻锐化"),
-            ("Original image", "3×  Standard", "4×  Sharpen", "2×  Large image", "4×  Light sharpen")))
+            ("自动推荐", "原图 · 不处理", "3× 放大 · 标准", "4× 放大 + 锐化", "2× 放大 · 大图", "4× 放大 · 轻锐化"),
+            ("Auto (recommended)", "Original image", "3×  Standard", "4×  Sharpen", "2×  Large image", "4×  Light sharpen")))
         self.scale.current(index)
-        self._set_views()
         self.review()
         self.display()
         self.notify("仅保存自定义词条和偏好，不保存图片或识别历史。",
@@ -349,6 +373,29 @@ class Desktop:
     def shown(self):
         return self.processed if self.show.get() and self.processed is not None else self.image
 
+    @property
+    def engine_key(self):
+        return ENGINES[self.engine.current()]
+
+    def change_engine(self, event=None):
+        self.scale.current(MODES.index(self.modes[self.engine_key]))
+        self.refresh()
+
+    def _profile(self):
+        reader = self.engine_key
+        config = (self.python, self.module) if reader == "rapidocr" else self.language.get()
+        return reader, self.actual_mode, config
+
+    def _mode_status(self):
+        if self.actual_mode is None:
+            return ""
+        selected = self.modes[self.engine_key]
+        preferred = preferred_mode(self.engine_key) if selected == "auto" else selected
+        prefix = (self.t("临时降档", "Reduced for size") if self.actual_mode != preferred else
+                  self.t("本图", "This image"))
+        actual = self.scale.cget("values")[MODES.index(self.actual_mode)]
+        return f"{prefix} · {actual}"
+
     def display(self):
         pic = self.shown()
         ready = self.processed is not None
@@ -357,22 +404,36 @@ class Desktop:
         for widget in (self.buttons["save_image"], self.buttons["copy_image"], self.show_check):
             widget.configure(state="normal" if ready else "disabled")
         self.buttons["zoom"].configure(state="normal" if pic is not None else "disabled")
-        rapid = self.engine.current() == 1
-        if rapid:
+        self.mode_status.configure(text=self._mode_status())
+        self._set_views()
+        engine = self.engine_key
+        if engine == "windows":
+            self.language.grid()
+        else:
             self.language.grid_remove()
+        if engine in ("windows", "rapidocr"):
+            self.buttons["setup"].grid()
+        else:
+            self.buttons["setup"].grid_remove()
+        if engine == "rapidocr":
             note = self.t("使用本机 RapidOCR 3.x，首次使用请先点设置。",
                           "Uses local RapidOCR 3.x. Choose Setup before first use.")
-        else:
-            self.language.grid()
-            if self.language.get():
+        elif engine == "windows":
+            if self.exceeds_reader:
+                note = self.t("原图超出 Windows OCR 尺寸上限。请先裁剪，或导出 PNG。",
+                              "Too large for Windows OCR. Crop first or save a PNG.")
+            elif self.language.get():
                 note = self.t("同一引擎分别读取原图和增强图。也可以导出图片。",
                               "Compare both images with the same reader, or export a PNG.")
             else:
                 note = self.t("未发现语言包，可切换 RapidOCR 或导入文字。",
                               "No language packs found. Use RapidOCR or import text.")
+        else:
+            note = self.t("仅准备图片。请导出 PNG，再用自己的 OCR 识别。",
+                          "Export only. Save a PNG and open it in your OCR tool.")
         self.note.configure(text=note)
-        self.buttons["read"].configure(state="normal" if ready and (rapid or self.language.get())
-                                       else "disabled")
+        readable = engine == "rapidocr" or (engine == "windows" and self.language.get() and not self.exceeds_reader)
+        self.buttons["read"].configure(state="normal" if ready and readable else "disabled")
         self._schedule_preview()
 
     def _run(self, job, accept):
@@ -451,33 +512,46 @@ class Desktop:
         self.refresh()
 
     def refresh(self):
-        if self.image is None or self.busy:
+        if self.busy:
             return
-        self.processed = None
+        image, mode, engine = self.image, MODES[self.scale.current()], self.engine_key
+        self.modes[engine] = mode
+        self.processed = self.actual_mode = None
+        max_side = windows_max_dimension() if engine == "windows" and image is not None else None
+        self.exceeds_reader = bool(max_side and max(image.size) > max_side)
         self.display()
-        image, mode = self.image, MODES[self.scale.current()]
+        if image is None:
+            return
 
         def done(result):
-            self.processed, actual = result
-            self.scale.current(MODES.index(actual))
+            self.processed, self.actual_mode = result
             self.display()
-            if mode != actual:
-                self.notify("大图已降低倍率。可先裁剪需要识别的区域。",
-                            "Scale reduced for a large image. Crop the area for higher magnification.")
+            if engine not in ("windows", "rapidocr") or self.exceeds_reader:
+                self.notify("可导出 PNG，右侧文字保持不变。",
+                            "Ready to save a PNG. The editor is unchanged.")
+            elif self.ocr and self.reading_profile != self._profile():
+                self.notify("右侧仍为上次读数。点击「识别并对照」重新识别。",
+                            "The editor shows the previous reading. Choose Compare to read again.")
+            elif self.buttons["read"].instate(["disabled"]):
+                self.notify("图片已就绪，可以导出 PNG。", "Image ready. You can save a PNG.")
             else:
                 self.notify("图片已就绪。点击「识别并对照」更新右侧文字。",
                             "Image ready. Choose Compare to update the editor.")
         self.notify("正在处理图片…", "Preparing the image…")
-        self._run(lambda: _prepare(image, mode), done)
+        self._run(lambda: _prepare(image, mode, engine, max_side), done)
 
     def zoom(self):
         if self.shown() is not None:
             return Zoom(self.root, self.shown(), self.t("查看图片", "Image preview"))
 
     def read(self):
-        if self.busy or self.processed is None or not self.replace_ok():
+        if self.busy or self.processed is None or self.engine_key not in ("windows", "rapidocr"):
             return
-        rapid = self.engine.current() == 1
+        rapid = self.engine_key == "rapidocr"
+        if not rapid and (self.exceeds_reader or not self.language.get()):
+            return
+        if not self.replace_ok():
+            return
         if rapid and not _local_reader(self.python, self.module):
             self.settings()
             return
@@ -490,7 +564,7 @@ class Desktop:
                 return
             self.trusted = (self.python, self.module)
         frames = [self.image]
-        if self.scale.current() != 0:
+        if self.actual_mode != "original":
             frames.append(self.processed)
         params = dict(engine="rapidocr" if rapid else "windows", language=self.language.get(),
                       python=self.python if rapid else None, module=self.module if rapid else None)
@@ -575,6 +649,7 @@ class Desktop:
 
     def _set_drafts(self, texts, ocr):
         self.ocr = ocr
+        self.reading_profile = self._profile() if ocr else None
         self.drafts = [s.replace("\r\n", "\n").replace("\r", "\n") for s in texts]
         self.dirty = [bool(s) and not ocr for s in self.drafts]
         self.index = len(texts) - 1
@@ -584,7 +659,10 @@ class Desktop:
     def _set_views(self):
         views = [self.t("外部文字", "Pasted text")]
         if self.ocr:
-            views = [self.t("原图读数", "Original OCR"), self.t("增强读数", "Enhanced OCR")]
+            if self.reading_profile != self._profile():
+                views = [self.t("上次 · 原图读数", "Prior · Original"), self.t("上次 · 增强读数", "Prior · Enhanced")]
+            else:
+                views = [self.t("原图读数", "Original OCR"), self.t("增强读数", "Enhanced OCR")]
         self.view.configure(values=views[:len(self.drafts)],
                             state="readonly" if len(self.drafts) == 2 else "disabled")
         self.view.current(self.index)
@@ -708,11 +786,11 @@ class Desktop:
             self.python, self.module = python, module
             self.trusted = None
             self.engine.current(1)
-            self.display()
             dialog.destroy()
+            self.change_engine()
 
         _button(dialog, save, self.t("保存并选择 RapidOCR", "Save and select RapidOCR"),
-                "Primary.TButton").pack(fill="x", pady=(18, 0))
+                "Primary.TButton", name="save").pack(fill="x", pady=(18, 0))
         center(dialog, self.root, 600, 325)
         return dialog
 
@@ -816,8 +894,7 @@ class Desktop:
 
     def save_settings(self):
         prefs = dict(ui="en" if self.english else "zh", language=self.language.get(),
-                     mode=MODES[self.scale.current()], basic=self.basic.get(),
-                     engine="rapidocr" if self.engine.current() == 1 else "windows",
+                     modes=self.modes, basic=self.basic.get(), engine=self.engine_key,
                      python=self.python, module=self.module)
         self.home.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=self.home, mode="w", encoding="utf-8", delete=False) as f:

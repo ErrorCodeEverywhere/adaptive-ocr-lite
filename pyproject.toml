@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-lite"
-version = "0.3.0"
+version = "1.0.0"
 description = "Review OCR text and prepare screenshots locally with a shared library, CLI and desktop UI"
-readme = "README.md"
+readme = { text = "Prepare screenshots for an existing OCR engine and review text locally. See [installation instructions and examples](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite#readme).", content-type = "text/markdown" }
 license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"

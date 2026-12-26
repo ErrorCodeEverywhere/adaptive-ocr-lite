@@ -9,6 +9,17 @@ import subprocess
 import sys
 
 
+def windows_max_dimension():
+    """Query the installed reader's size limit without loading or starting a model."""
+    if sys.platform == "win32":
+        try:
+            from winrt.windows.media.ocr import OcrEngine
+            return OcrEngine.max_image_dimension
+        except (ImportError, OSError, RuntimeError):
+            pass
+    return None
+
+
 def windows_languages():
     """Return installed language tags, or [] when Windows OCR is unavailable."""
     if sys.platform != "win32":

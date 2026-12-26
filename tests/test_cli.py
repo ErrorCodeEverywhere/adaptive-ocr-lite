@@ -55,4 +55,11 @@ class Commands(unittest.TestCase):
         self.call("prepare",f,output,pure=False)
         with Image.open(output) as view:
             self.assertEqual(view.size,(109,115))
+        for engine, mode, dims in (("tesseract","auto",(124,132)), ("tesseract","standard",(109,115)),
+                                   ("paddleocr","auto",(109,115)), ("other","original",(15,17))):
+            dest = self.path/(engine + mode + ".png")
+            self.call("prepare", f, dest, "--mode", mode, "--engine", engine, pure=False)
+            with Image.open(dest) as view:
+                self.assertEqual(view.size, dims)
+        self.call("read", f, "--engine", "tesseract", success=False, pure=False)
         self.call("read",f,"--module","x",success=False,pure=False)

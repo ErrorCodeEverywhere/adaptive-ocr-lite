@@ -1,10 +1,20 @@
-# Adaptive OCR Corrector Lite 0.3.0
+# Adaptive OCR Corrector Lite 1.0.0
 
-[简体中文](README.zh-CN.md) · [Download files](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) · [Changes](CHANGELOG.md) · [Licence](LICENSE)
+[简体中文](README.zh-CN.md) · [Download files](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) · [Changes](CHANGELOG.md) · [Licence](LICENSE)
 
 Enlarge a screenshot for your usual OCR tool, compare two readings, or review text you have already copied. You can try the desktop app without an OCR engine or a sample image.
 
 **Install or reopen the app** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)
+
+## Use Auto with your OCR engine
+
+Choose your existing reader, leave **Auto (recommended)** selected and open an image. Choose **Compare** for Windows OCR or RapidOCR. PaddleOCR, Tesseract.js and Other OCR are export targets. Choose **Save PNG**, then open the result in your reader. Lite never installs or switches engines.
+
+- Auto uses the target and image dimensions. It starts at 4× Light sharpen for Tesseract.js and 3× Standard for other targets. It steps down for large images, keeping the original if needed. The PaddleOCR preset also limits enlarged images to a 4,000-pixel long edge.
+- The label above the menu shows the actual mode. Pick a fixed mode at any time or return to Auto. The desktop saves choices separately for each target on normal exit. A temporary size reduction applies only to the current image. Choose **Compare** again after a settings change to update the readings.
+- A saved 0.3.0 mode applies only to the last reader used. Select Auto once to enable it for that reader. The CLI and library ignore desktop settings.
+
+> The charts below show the individual modes tested in 0.3.0. Each row's best score was calculated after testing. Auto prepares one image and cannot guarantee that score.
 
 ## How much does Lite help the same OCR engine?
 
@@ -12,7 +22,7 @@ Enlarge a screenshot for your usual OCR tool, compare two readings, or review te
 
 ![OCR alone versus the best Lite mode, 172 targets per row. At full size, Windows OCR rose from 73.84% to 86.05%, RapidOCR from 93.02% to 95.35%, PaddleOCR from 95.35% to 96.51% and Tesseract.js from 43.60% to 81.40%. At 75% size, the same readers went from 18.02% to 68.60%, 91.86% to 93.60%, 90.12% to 92.44% and 17.44% to 74.42%.](docs/results/comparison-en.svg)
 
-We chose 172 English words and phrases from 15 software screenshots before testing. The hit rate is the share found in full in the OCR output for the corresponding screenshot. Each row compares the same engine at the same input size. The chart lists every mode tied for the highest score on this set. You choose the mode in Lite.
+We chose 172 English words and phrases from 15 software screenshots before testing. The hit rate is the share found in full in the OCR output for the corresponding screenshot. Each row compares the same engine at the same input size. The chart lists every mode tied for the highest score on this set. You can also choose any of these modes manually.
 
 <details>
 <summary>Compare the OCR engine alone with all four Lite modes</summary>
@@ -61,7 +71,9 @@ Each cell below shows matches **without enhancement → with Lite 3× Standard**
 
 ## Install and open the desktop app
 
-Follow only the section for your operating system. You need internet access for installation. The commands download version 0.3.0 from GitHub, check the package hash and install the required libraries in a separate folder called `ocr-lite-env` in your home folder. You do not need Git, a source checkout or any programming experience.
+**Upgrading from 0.3.0?** Close Lite first. If you used the steps below, run the package installation command again in the same environment, then reopen the app. Your personal dictionary stays in place.
+
+Follow only the section for your operating system. You need internet access for installation. The commands download version 1.0.0 from GitHub, check the package hash and install the required libraries in a separate folder called `ocr-lite-env` in your home folder. You do not need Git, a source checkout or any programming experience.
 
 Use a maintained version of Python where possible. Copy each command **one line at a time**, press Enter and wait for it to finish. Use the copy button at the top right of each command box. The long download command is a single line. Keep the terminal open while the app runs. If you see an error, stop and check [Troubleshooting](#troubleshooting).
 
@@ -80,7 +92,7 @@ python -m venv "$HOME\ocr-lite-env"
 **Install Lite**
 
 ```powershell
-& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **Open the desktop app**
@@ -114,7 +126,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 **Install Lite**
 
 ```sh
-"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **Open the desktop app**
@@ -140,7 +152,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 **Install Lite**
 
 ```sh
-"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl#sha256=2a413ba8638c95d9d7108922d2f6f13bf6575347213085998da4f77ba3ba5a34"
 ```
 
 **Open the desktop app**
@@ -149,7 +161,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
 ```
 
-Click **English** at the top right. [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/runs/51932536687) verified installation, first launch, the example and relaunch on macOS 15 with both Intel and Apple silicon. The tests used Python with Tk already available and skipped the manual Python installer.
+Click **English** at the top right. To check Tk, run `python3 -m tkinter` and close the test window before launching Lite. See [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/workflows/verify.yml) for the macOS test history.
 
 ## Open it again
 
@@ -172,7 +184,7 @@ Click **English** at the top right. [GitHub Actions](https://github.com/ErrorCod
 
 1. Click **English** at the top right if needed. Click **Example** in the **Text review** panel.
 2. Tick the suggestion for `docurnent → document` and click **Apply selected**. Check the first sentence, then click **Undo**. This tests the editor without a language pack or model.
-3. To review your own text, click **Paste text** or **Import**. To prepare an image, choose **Open image**, keep **3× Standard** and click **Save PNG**. Feed the new PNG to your preferred OCR tool.
+3. To review your own text, click **Paste text** or **Import**. To prepare an image, choose **Open image**, choose your reader and **Auto** and click **Save PNG**. Feed the new PNG to your preferred OCR tool.
 
 **Reading images directly** requires an OCR engine. On Windows, choose **Windows OCR**, select the language of the image and click **Compare**. Switch between **Original OCR** and **Enhanced OCR** above the editor. Save the two drafts separately. On Linux or macOS, use an existing [RapidOCR installation](#use-your-own-reader) for direct recognition. The desktop installation does not include RapidOCR or models. You can always review pasted text and export PNGs without an engine.
 
@@ -184,7 +196,7 @@ Click **English** at the top right. [GitHub Actions](https://github.com/ErrorCod
 | Windows cannot find `python` | Try `py --version`. If that works, replace only the first installation line with `py -m venv "$HOME\ocr-lite-env"`. |
 | `No module named tkinter`, `_tkinter` or `ensurepip` | Install the Python/Tk prerequisites for your system above. Check that `python -m tkinter` (Windows) or `python3 -m tkinter` (Linux/macOS) opens a small test window. Close it, then repeat the three installation lines. |
 | `No module named adaptive_ocr_lite`, a missing launcher or missing dependencies | Repeat the installation lines for your system, including the long line with the brackets. Use the exact path under **Open it again**. No activation command is needed. |
-| The download fails | Check access to [GitHub Releases](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) and [PyPI](https://pypi.org/). On macOS, check the certificate step. If the hash check fails, stop and verify the download against the release checksums. |
+| The download fails | Check access to [GitHub Releases](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) and [PyPI](https://pypi.org/). On macOS, check the certificate step. If the hash check fails, stop and verify the download against the release checksums. |
 | **Compare** is disabled | Open an image first. Windows OCR needs an installed OCR language pack. Elsewhere choose **RapidOCR → Setup** if you have it, or use **Save PNG** and **Paste text**. |
 
 The Windows reader is subject to [Microsoft’s desktop package identity requirements](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr). A working GUI does not guarantee that the Windows reader is supported on every system.
@@ -220,8 +232,10 @@ The suggested correction is `document`. The original text stays unchanged until 
 
 ### Use the command line
 
+The CLI defaults to `--mode auto`. Use `--mode standard` for a fixed 3×. `prepare --engine` accepts `windows`, `rapidocr`, `paddleocr`, `tesseract` or `other` as a preset target. Only the first two support `read`. With `--compare`, `mode` is the actual preset used. The CLI and library reject oversized explicit scales.
+
 ```sh
-adaptive-ocr-lite prepare input.png prepared.png --mode standard
+adaptive-ocr-lite prepare input.png prepared.png --engine tesseract --mode auto
 adaptive-ocr-lite review result.json
 adaptive-ocr-lite remember docurnent document --dictionary terms.tsv
 adaptive-ocr-lite review input.txt --dictionary terms.tsv
@@ -239,11 +253,11 @@ adaptive-ocr-lite gui
 from adaptive_ocr_lite import enhance, save_png
 
 # Supply the returned RGB Pillow image to your existing engine.
-prepared = enhance("input.png", mode="standard")
+prepared = enhance("input.png", mode="auto", engine="tesseract")
 save_png(prepared, "prepared.png")
 ```
 
-Compare the original with the enhanced reading before choosing one. Available modes are original, large (2×), standard (3×), sharp (4×) and light (4×). The two 4× modes use different sharpening strengths. Enlarging text can introduce errors.
+Compare the original with the enhanced reading before choosing one. The fixed alternatives to Auto are original, large (2×), standard (3×), sharp (4×) and light (4×). The two 4× modes use different sharpening strengths. Enlarging text can introduce errors.
 
 For local RapidOCR 3.x, select a trusted Python environment under Setup or pass `--engine rapidocr --python /absolute/path/to/python` to `read`. The adapter expects exactly one ONNX model per det, cls and rec in the package's models folder. For a separate package directory, use `--module` with the absolute path to rapidocr/__init__.py. The selected interpreter receives the image over standard input. Third-party code is not sandboxed. Never select an untrusted interpreter or package.
 
@@ -252,6 +266,10 @@ For local RapidOCR 3.x, select a trusted Python environment under Setup or pass 
 Call `Words("terms.tsv")` to load personal entries. Use `add`, `forget` and `save` to persist explicit edits. A two-column UTF-8 TSV has one observed term and one replacement per line, separated by a tab. Matching is case sensitive. The app keeps desktop preferences and the personal dictionary in plain text in your local configuration directory. Do not store secrets there. Import a previous dictionary explicitly. No clipboard content or OCR result is included in the distribution.
 
 The input limits are 16 megapixels and 64 MB per image file, 4 MB per text import, 1,000 personal pairs, 48 UTF-16 units per term and 200 suggestions per pass. Check a cleaner source when low resolution or compression has erased detail.
+
+## Maintenance
+
+Lite 1.0 is the stable release. The feature set is frozen. Maintenance focuses on compatibility and fixes for serious defects.
 
 ## Verification and licence
 

@@ -1,5 +1,14 @@
 # Changes
 
+## 1.0.0
+
+This is the first stable release of Lite. The feature set is now frozen. Future maintenance focuses on compatibility and fixes for serious defects.
+
+- Auto recommends a preset for each OCR target and reduces the scale for large images. It never changes the selected reader or starts a second model.
+- The desktop remembers preferences separately, shows the actual mode and marks earlier readings after a settings change.
+- PaddleOCR, Tesseract.js and Other OCR are export targets. Windows OCR and RapidOCR still support direct comparison.
+- The library and command line default to Auto. Use `mode="standard"` or `--mode standard` to request the previous 3× mode explicitly. CLI comparison JSON reports the mode actually used.
+
 ## 0.3.0
 
 - The library, CLI and desktop share one Python implementation.

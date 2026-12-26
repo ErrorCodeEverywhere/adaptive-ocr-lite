@@ -7,7 +7,7 @@ From the repository root, after activating a fresh virtual environment, run the 
 ```sh
 python -m pip install build
 python -m build --sdist --wheel
-python -m pip install "./dist/adaptive_ocr_lite-0.3.0-py3-none-any.whl[desktop,windows]"
+python -m pip install "./dist/adaptive_ocr_lite-1.0.0-py3-none-any.whl[desktop,windows]"
 python -m pip check
 python -I -m adaptive_ocr_lite --version
 python -I -m unittest discover -s tests -v
