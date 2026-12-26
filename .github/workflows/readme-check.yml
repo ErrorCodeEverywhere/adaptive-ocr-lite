@@ -1,0 +1,75 @@
+name: README desktop acceptance
+on:
+  push:
+    branches: ['ci/readme-gui-030']
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.os }} / published wheel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Select Python with Tk on macOS and Windows
+        if: runner.os != 'Linux'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install system Python and the Linux graphical test display
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3 python3-venv python3-tk xvfb xauth
+          echo /usr/bin >> "$GITHUB_PATH"
+      - name: Create a fresh home-folder environment and install the public release
+        if: runner.os != 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          python3 --version
+          test ! -e "$HOME/ocr-lite-env"
+          python3 -m venv "$HOME/ocr-lite-env"
+          "$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+          "$HOME/ocr-lite-env/bin/python" -m pip check
+      - name: Follow the PowerShell installation
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          python --version
+          if (Test-Path "$HOME\ocr-lite-env") { throw "Not a clean install" }
+          python -m venv "$HOME\ocr-lite-env"
+          & "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$HOME\ocr-lite-env\Scripts\python.exe" -m pip check
+      - name: Open the installed GUI twice and exercise the example on Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1440x900x24 -nolisten tcp" "$HOME/ocr-lite-env/bin/python" -I .github/acceptance/desktop.py
+      - name: Open the installed GUI twice and exercise the example on macOS
+        if: runner.os == 'macOS'
+        run: '"$HOME/ocr-lite-env/bin/python" -I .github/acceptance/desktop.py'
+      - name: Open GUI from PowerShell and then the generated launcher
+        if: runner.os == 'Windows'
+        run: '& "$HOME\ocr-lite-env\Scripts\python.exe" -I .github/acceptance/desktop.py'
+      - name: Regression suite with Xvfb
+        if: runner.os == 'Linux'
+        run: xvfb-run -a "$HOME/ocr-lite-env/bin/python" -I -m unittest discover -s tests -v
+      - name: Regression suite on macOS
+        if: runner.os == 'macOS'
+        run: '"$HOME/ocr-lite-env/bin/python" -I -m unittest discover -s tests -v'
+      - name: Regression suite on Windows
+        if: runner.os == 'Windows'
+        run: '& "$HOME\ocr-lite-env\Scripts\python.exe" -I -m unittest discover -s tests -v'
