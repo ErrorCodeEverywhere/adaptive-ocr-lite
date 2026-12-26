@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-ocr-lite"
+version = "0.3.0"
+description = "Review OCR text and prepare screenshots locally with a shared library, CLI and desktop UI"
+readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+image = ["Pillow>=9.2", "numpy>=1.23"]
+windows = [
+  "Pillow>=9.2", "numpy>=1.23",
+  "winrt-Windows.Media.Ocr; sys_platform == 'win32'",
+  "winrt-Windows.Graphics.Imaging; sys_platform == 'win32'",
+  "winrt-Windows.Storage.Streams; sys_platform == 'win32'",
+  "winrt-Windows.Globalization; sys_platform == 'win32'",
+  "winrt-Windows.Foundation; sys_platform == 'win32'",
+  "winrt-Windows.Foundation.Collections; sys_platform == 'win32'"
+]
+desktop = ["Pillow>=9.2", "numpy>=1.23", "tkinterdnd2>=0.4.2"]
+
+[project.scripts]
+adaptive-ocr-lite = "adaptive_ocr_lite.cli:main"
+
+[project.gui-scripts]
+adaptive-ocr-lite-gui = "adaptive_ocr_lite.launch:main"
+
+[tool.setuptools]
+packages = ["adaptive_ocr_lite"]
+include-package-data = false

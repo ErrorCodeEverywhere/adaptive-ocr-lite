@@ -1,0 +1,4 @@
+include LICENSE README.zh-CN.md CHANGELOG.md
+include README.md windows.spec cli_entry.py desktop_entry.py
+include tests/test_*.py
+global-exclude *.py[cod] *.pyd *.exe *.dll *.npz *.onnx *.tsv *.png *.log
