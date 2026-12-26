@@ -6,13 +6,24 @@ Enlarge a screenshot for your usual OCR tool, compare two readings, or review te
 
 **Install or reopen the app** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)
 
-## Which mode should I use for small text?
+## How much does Lite help the same OCR engine?
 
-We selected 172 English words and phrases from 15 screenshots in five software manuals. Each reader saw the same screenshots. We counted how many of the phrases appeared in full in its output.
+**Blue shows the OCR engine alone. Green shows its best result after Lite enhanced the same input.** For example, at 75% size, Windows OCR went from 18.02% to 68.60%, a gain of 50.58 percentage points.
+
+![OCR alone versus the best Lite mode, 172 targets per row. At full size, Windows OCR rose from 73.84% to 86.05%, RapidOCR from 93.02% to 95.35%, PaddleOCR from 95.35% to 96.51% and Tesseract.js from 43.60% to 81.40%. At 75% size, the same readers went from 18.02% to 68.60%, 91.86% to 93.60%, 90.12% to 92.44% and 17.44% to 74.42%.](docs/results/comparison-en.svg)
+
+We chose 172 English words and phrases from 15 software screenshots before testing. The hit rate is the share found in full in the OCR output for the corresponding screenshot. Each row compares the same engine at the same input size. The chart lists every mode tied for the highest score on this set. You choose the mode in Lite.
+
+<details>
+<summary>Compare the OCR engine alone with all four Lite modes</summary>
 
 **100% is the size published in the manual. At 75%, both width and height are three quarters of the original.** For example, an 816 × 484 pixel screenshot becomes 612 × 363 pixels. The 2×, 3× and 4× modes enlarge the input shown in each row.
 
-![Whole-image phrase hit rates for four OCR engines at 100% and 75% input size, with no enhancement, 2× Large, 3× Standard, 4× Light sharpen and 4× Sharpen. Each cell covers 172 targets. Green marks each row’s highest rate.](docs/results/sizes-en.svg)
+![Whole-image phrase hit rates for four OCR engines at 100% and 75% input size, with no enhancement, 2× Large, 3× Standard, 4× Light sharpen and 4× Sharpen. Each cell covers 172 targets. Green marks each row’s highest rate. The last column shows its gain over the unenhanced input in percentage points.](docs/results/sizes-en.svg)
+
+</details>
+
+### Which mode should I use for small text?
 
 - **Windows OCR.** Try **3× Standard** first. At 75% size, it raised the number of matches from 31 to 118 out of 172.
 - **Tesseract.js.** Try **4× Light sharpen** on reduced screenshots. At 75% size, the reader found 30 targets without enhancement, 120 with 3× Standard and 128 with 4× Light sharpen.

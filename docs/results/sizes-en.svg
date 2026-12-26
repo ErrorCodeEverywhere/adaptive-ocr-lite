@@ -1,21 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="922" viewBox="0 0 1080 922" role="img" aria-labelledby="title desc">
-<title id="title">Which mode works best at 100% and 75%?</title><desc id="desc">15 screenshots · 172 English targets per cell · Resize first, then enhance · Green marks row highs</desc>
+<title id="title">Which mode works best at 100% and 75%?</title><desc id="desc">15 screenshots · 172 targets per cell · Blue is OCR alone · Green marks the best of four Lite modes</desc>
 <g font-family="Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums">
 <rect x="0" y="0" width="1080" height="922" rx="18" fill="#0e2032"/>
 <path d="M32 34v-7h7m12 0h7v7m0 10v7h-7m-12 0h-7v-7M38 35h14m-14 5h14m-14 5h8" stroke="#5be5cd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
 <text x="72" y="45" fill="#83e4d9" font-size="17" text-anchor="start" font-weight="650" letter-spacing="1">ADAPTIVE OCR CORRECTOR   /   LITE 0.3.0</text>
-<text x="1048" y="45" fill="#c0d2e2" font-size="17" text-anchor="end" font-weight="620" letter-spacing="0.7">01   /   SIZE &amp; MODE</text>
+<text x="1048" y="45" fill="#c0d2e2" font-size="17" text-anchor="end" font-weight="620" letter-spacing="0.7">01   /   ALL MODES</text>
 <text x="32" y="94" fill="#f3f8fe" font-size="33" text-anchor="start" font-weight="700" letter-spacing="0">Which mode works best at 100% and 75%?</text>
-<text x="32" y="129" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="500" letter-spacing="0">15 screenshots · 172 English targets per cell · Resize first, then enhance · Green marks row highs</text>
+<text x="32" y="129" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="500" letter-spacing="0">15 screenshots · 172 targets per cell · Blue is OCR alone · Green marks the best of four Lite modes</text>
 <rect x="20" y="154" width="1040" height="47" rx="8" fill="#1a334a"/>
-<rect x="20" y="162" width="4" height="31" rx="2" fill="#8ecaff"/>
-<text x="34" y="185" fill="#8ecaff" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">Windows OCR</text>
-<text x="253" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">As is</text>
-<text x="398" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">2× Large</text>
-<text x="543" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">3× Standard</text>
-<text x="688" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Light</text>
-<text x="833" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Sharpen</text>
-<text x="983" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">3× Δ (pp)</text>
+<rect x="184" y="154" width="138" height="152" rx="7" fill="#132f4b"/>
+<rect x="184" y="154" width="138" height="47" rx="7" fill="#1e4671"/>
+<rect x="329" y="154" width="573" height="47" rx="7" fill="#104641"/>
+<text x="34" y="185" fill="#f3f8fe" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">Windows OCR</text>
+<text x="253" y="185" fill="#8ecaff" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">OCR alone</text>
+<text x="398" y="185" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">2× Large</text>
+<text x="543" y="185" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">3× Standard</text>
+<text x="688" y="185" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Light</text>
+<text x="833" y="185" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Sharpen</text>
+<text x="983" y="185" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">Best gain (pp)</text>
 <text x="34" y="235" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="600" letter-spacing="0">100% original</text>
 <text x="253" y="233" fill="#8ecaff" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">73.84%</text>
 <rect x="198" y="242" width="110" height="5" rx="2.5" fill="#324b60"/>
@@ -52,14 +54,16 @@
 <rect x="778" y="293" width="75.465" height="5" rx="2.5" fill="#5de4c7"/>
 <text x="983" y="286" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+50.58</text>
 <rect x="20" y="326" width="1040" height="47" rx="8" fill="#1a334a"/>
-<rect x="20" y="334" width="4" height="31" rx="2" fill="#ffc089"/>
-<text x="34" y="357" fill="#ffc089" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">RapidOCR</text>
-<text x="253" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">As is</text>
-<text x="398" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">2× Large</text>
-<text x="543" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">3× Standard</text>
-<text x="688" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Light</text>
-<text x="833" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Sharpen</text>
-<text x="983" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">3× Δ (pp)</text>
+<rect x="184" y="326" width="138" height="152" rx="7" fill="#132f4b"/>
+<rect x="184" y="326" width="138" height="47" rx="7" fill="#1e4671"/>
+<rect x="329" y="326" width="573" height="47" rx="7" fill="#104641"/>
+<text x="34" y="357" fill="#f3f8fe" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">RapidOCR</text>
+<text x="253" y="357" fill="#8ecaff" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">OCR alone</text>
+<text x="398" y="357" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">2× Large</text>
+<text x="543" y="357" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">3× Standard</text>
+<text x="688" y="357" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Light</text>
+<text x="833" y="357" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Sharpen</text>
+<text x="983" y="357" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">Best gain (pp)</text>
 <text x="34" y="407" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="600" letter-spacing="0">100% original</text>
 <text x="253" y="405" fill="#8ecaff" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">93.02%</text>
 <rect x="198" y="414" width="110" height="5" rx="2.5" fill="#324b60"/>
@@ -94,16 +98,18 @@
 <text x="833" y="456" fill="#5de4c7" font-size="22" text-anchor="middle" font-weight="700" letter-spacing="0" data-stat="hit">93.60%</text>
 <rect x="778" y="465" width="110" height="5" rx="2.5" fill="#324b60"/>
 <rect x="778" y="465" width="102.965" height="5" rx="2.5" fill="#5de4c7"/>
-<text x="983" y="458" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+1.16</text>
+<text x="983" y="458" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+1.74</text>
 <rect x="20" y="498" width="1040" height="47" rx="8" fill="#1a334a"/>
-<rect x="20" y="506" width="4" height="31" rx="2" fill="#c9b3ff"/>
-<text x="34" y="529" fill="#c9b3ff" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">PaddleOCR</text>
-<text x="253" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">As is</text>
-<text x="398" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">2× Large</text>
-<text x="543" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">3× Standard</text>
-<text x="688" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Light</text>
-<text x="833" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Sharpen</text>
-<text x="983" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">3× Δ (pp)</text>
+<rect x="184" y="498" width="138" height="152" rx="7" fill="#132f4b"/>
+<rect x="184" y="498" width="138" height="47" rx="7" fill="#1e4671"/>
+<rect x="329" y="498" width="573" height="47" rx="7" fill="#104641"/>
+<text x="34" y="529" fill="#f3f8fe" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">PaddleOCR</text>
+<text x="253" y="529" fill="#8ecaff" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">OCR alone</text>
+<text x="398" y="529" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">2× Large</text>
+<text x="543" y="529" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">3× Standard</text>
+<text x="688" y="529" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Light</text>
+<text x="833" y="529" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Sharpen</text>
+<text x="983" y="529" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">Best gain (pp)</text>
 <text x="34" y="579" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="600" letter-spacing="0">100% original</text>
 <text x="253" y="577" fill="#8ecaff" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">95.35%</text>
 <rect x="198" y="586" width="110" height="5" rx="2.5" fill="#324b60"/>
@@ -138,16 +144,18 @@
 <text x="833" y="628" fill="#f3f8fe" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">91.28%</text>
 <rect x="778" y="637" width="110" height="5" rx="2.5" fill="#324b60"/>
 <rect x="778" y="637" width="100.407" height="5" rx="2.5" fill="#f3f8fe"/>
-<text x="983" y="630" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+1.74</text>
+<text x="983" y="630" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+2.33</text>
 <rect x="20" y="670" width="1040" height="47" rx="8" fill="#1a334a"/>
-<rect x="20" y="678" width="4" height="31" rx="2" fill="#ffacc7"/>
-<text x="34" y="701" fill="#ffacc7" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">Tesseract.js</text>
-<text x="253" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">As is</text>
-<text x="398" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">2× Large</text>
-<text x="543" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">3× Standard</text>
-<text x="688" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Light</text>
-<text x="833" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="620" letter-spacing="0">4× Sharpen</text>
-<text x="983" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">3× Δ (pp)</text>
+<rect x="184" y="670" width="138" height="152" rx="7" fill="#132f4b"/>
+<rect x="184" y="670" width="138" height="47" rx="7" fill="#1e4671"/>
+<rect x="329" y="670" width="573" height="47" rx="7" fill="#104641"/>
+<text x="34" y="701" fill="#f3f8fe" font-size="22" text-anchor="start" font-weight="700" letter-spacing="0">Tesseract.js</text>
+<text x="253" y="701" fill="#8ecaff" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">OCR alone</text>
+<text x="398" y="701" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">2× Large</text>
+<text x="543" y="701" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">3× Standard</text>
+<text x="688" y="701" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Light</text>
+<text x="833" y="701" fill="#5de4c7" font-size="18" text-anchor="middle" font-weight="640" letter-spacing="0">4× Sharpen</text>
+<text x="983" y="701" fill="#f3f8fe" font-size="18" text-anchor="middle" font-weight="650" letter-spacing="0">Best gain (pp)</text>
 <text x="34" y="751" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="600" letter-spacing="0">100% original</text>
 <text x="253" y="749" fill="#8ecaff" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">43.60%</text>
 <rect x="198" y="758" width="110" height="5" rx="2.5" fill="#324b60"/>
@@ -164,7 +172,7 @@
 <text x="833" y="749" fill="#f3f8fe" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">80.23%</text>
 <rect x="778" y="758" width="110" height="5" rx="2.5" fill="#324b60"/>
 <rect x="778" y="758" width="88.256" height="5" rx="2.5" fill="#f3f8fe"/>
-<text x="983" y="751" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+37.21</text>
+<text x="983" y="751" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+37.79</text>
 <rect x="32" y="770" width="1016" height="1" rx="0" fill="#25435a"/>
 <text x="34" y="802" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="600" letter-spacing="0">75% of original</text>
 <text x="253" y="800" fill="#8ecaff" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">17.44%</text>
@@ -182,9 +190,9 @@
 <text x="833" y="800" fill="#f3f8fe" font-size="22" text-anchor="middle" font-weight="550" letter-spacing="0" data-stat="hit">73.84%</text>
 <rect x="778" y="809" width="110" height="5" rx="2.5" fill="#324b60"/>
 <rect x="778" y="809" width="81.221" height="5" rx="2.5" fill="#f3f8fe"/>
-<text x="983" y="802" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+52.33</text>
+<text x="983" y="802" fill="#f3f8fe" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="delta">+56.98</text>
 <rect x="32" y="844" width="1016" height="1" rx="0" fill="#38556a"/>
 <text x="32" y="875" fill="#c0d2e2" font-size="18" text-anchor="start" font-weight="500" letter-spacing="0">Hit rate = full-image phrase matches / 172. Bars span 0–100%. Original size is the published size.</text>
-<text x="32" y="903" fill="#c0d2e2" font-size="18" text-anchor="start" font-weight="500" letter-spacing="0">3× Δ = Standard minus “As is” in percentage points. 75% scales both dimensions.</text>
+<text x="32" y="903" fill="#c0d2e2" font-size="18" text-anchor="start" font-weight="500" letter-spacing="0">Best gain = row high minus OCR alone in percentage points, rounded after subtraction. 75% scales both dimensions.</text>
 </g>
 </svg>
