@@ -4,9 +4,44 @@
 
 把小字截图放大后交给常用的 OCR，或直接粘贴识别结果，逐项检查错字。第一次打开时，可以用内置示例试试，不需要准备图片或安装 OCR 引擎。
 
-## 安装并打开图形界面
+**安装与启动** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [已安装，直接打开](#以后怎么打开)
 
-**[Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [已安装，直接打开](#以后怎么打开)**
+## 增强前后能多认出多少文字？
+
+从五款软件的使用手册中选取 15 张截图，预先选定 172 个英文词或短语。**Windows OCR 直接识别原图能找到 127 项，用 Lite 三倍放大后能找到 148 项**，其中找回 23 项，丢失 2 项。下图每一行都使用同一个引擎和相同设置，只改变输入图片。
+
+![同一批截图的 172 项英文目标，原图与 Lite 三倍增强后的命中数。Windows OCR 从 127 到 148，RapidOCR 从 160 到 164，PaddleOCR 从 164 到 166，Tesseract.js 从 75 到 139。](docs/results/readers-zh.svg)
+
+例如，Windows OCR 把 pgAdmin 里的 `Username` 读成了 `Serna m e`，放大后读对了。但在 Audacity 里，原本读对的 `MIDI Devices` 放大后变成了 `MIDl Devices`，最后一个大写 `I` 变成了小写 `l`。**遇到编号或数字，建议对照原图和两次读数再复制。**
+
+Lite 可以直接调用 Windows OCR 和已安装的 RapidOCR。测试 PaddleOCR 和 Tesseract.js 时，我们先用 Lite 导出增强后的 PNG，再交给各自的引擎识别。图中没有计入文字纠错的效果。想单独试试纠错，可以打开[内置示例](#第一次打开后怎么用)，查看 `docurnent` → `document` 等建议。
+
+### 图片缩小后，哪种模式更合适？
+
+![Windows OCR 五种设置对比，每档 172 项。三倍标准增强让 75% 尺寸的命中数从 31 增至 118，半尺寸从 2 增至 19，半尺寸再压缩成 JPEG 后从 0 增至 12。](docs/results/sizes-zh.svg)
+
+建议先试 **3× 放大 · 标准**。图片缩到 75% 时，三倍标准和四倍锐化都命中了 118 项。缩到一半后，表现最好的模式也只找到 19 项。如果能拿到原始截图，优先用原图。
+
+<details>
+<summary>展开查看各软件的结果、截图来源和测试方法</summary>
+
+表中箭头左侧是原图命中数，右侧是同一引擎经 Lite 三倍标准增强后的命中数，越高越好。每行的「目标数」是四个引擎各自能命中的上限。点击软件名或页面名可查看截图来源。
+
+| 软件与截图来源 | 目标数 | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Audacity · [质量](https://manual.audacityteam.org/man/quality_preferences.html)、[界面](https://manual.audacityteam.org/man/interface_preferences.html)、[导入与导出](https://manual.audacityteam.org/man/import_export_preferences.html) | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
+| pgAdmin · [用户](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html)、[首选项](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html)、[备份](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
+| [Git 图形界面](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
+| [Wireshark 主窗口](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
+| WinSCP · [首选项](https://winscp.net/eng/docs/ui_preferences)、[面板](https://winscp.net/eng/docs/ui_pref_panels)、[编辑器](https://winscp.net/eng/docs/ui_pref_editor) | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+
+- **计分方法。** 沿用 Lite 早期测试预先选定的 172 项文字。只要目标完整出现在对应截图的整图识别结果中，就记一次命中。统一采用 Unicode NFC，忽略空白，区分大小写和标点。这个指标反映能否搜到指定文字。其他位置的同名文字或跨行拼接也可能命中，不能据此判断逐字准确率或字段位置是否正确。
+- **图片处理。** 第一张图使用手册发布的图片尺寸。第二张图另外用 Lanczos 把宽高分别缩至原来的 75% 和 50%。最后一行在半尺寸基础上增加 JPEG 压缩，质量设为 65，色度抽样为 4:2:0，然后再测试各增强模式。
+- **测试环境。** Windows OCR（en-US）、PaddleOCR 3.8.0（PP-OCRv5 移动版检测模型和英文移动版识别模型）、Tesseract.js 6.0.1（英文，单个文本块，PSM 6）。RapidOCR 沿用 Lite 0.3.0 验收时的同图读数，当时的测试报告记录为 RapidOCR 3.10.1 和 PP-OCRv6 small。换一批图片、语言或模型，结果会有变化。
+
+</details>
+
+## 安装并打开图形界面
 
 只看自己电脑对应的部分。首次安装需要联网，不用安装 Git、下载源码或编写程序。下面的命令会在你的个人文件夹里创建独立的 `ocr-lite-env` 文件夹，从 GitHub 下载 0.3.0、校验安装包并安装所需组件。
 
@@ -96,7 +131,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
 ```
 
-macOS 已检查 Intel 和 Apple 芯片环境的依赖包可用性，尚未在 Mac 实机运行。
+[GitHub Actions 实测](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/runs/51932536687)已在 macOS 15 的 Intel 和 Apple 芯片环境中完成 Lite 安装、首次启动、示例校对和再次启动。测试使用已配好 Tk 的 Python，未测试手动安装 Python 的步骤。
 
 ## 以后怎么打开
 

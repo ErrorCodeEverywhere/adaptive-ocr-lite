@@ -4,9 +4,44 @@
 
 Enlarge a screenshot for your usual OCR tool, compare two readings, or review text you have already copied. You can try the desktop app without an OCR engine or a sample image.
 
-## Install and open the desktop app
+**Install or reopen the app** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)
 
-**[Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)**
+## What changes after enhancement?
+
+Across 15 screenshots from the manuals of five applications, **Windows OCR found 148 of 172 target phrases with Lite, up from 127**. With 3× Standard, it found 23 previously missed phrases and lost two it had read correctly. Each row below compares the same reader and settings on the same screenshots. Only the input image changed.
+
+![Original to Lite 3×, matches out of 172. Windows OCR 127 to 148, RapidOCR 160 to 164, PaddleOCR 164 to 166, Tesseract.js 75 to 139.](docs/results/readers-en.svg)
+
+Windows OCR read the pgAdmin label `Username` as `Serna m e` on the original and got it right after enlargement. On an Audacity screenshot, it read `MIDI Devices` correctly at first, then changed the last uppercase `I` to a lowercase `l`. **Check both readings before copying IDs or numbers.**
+
+Lite can call Windows OCR and an existing RapidOCR installation directly. For PaddleOCR and Tesseract.js, we exported the enhanced PNG and ran each reader separately. The charts exclude text corrections. To try that step, open [the built-in example](#try-the-example) and review suggestions such as `docurnent` → `document`.
+
+### How small is too small?
+
+![Windows OCR with five Lite settings. At 75% size, 3× Standard raised matches from 31 to 118 out of 172. At half size it raised matches from 2 to 19, or from 0 to 12 with JPEG compression.](docs/results/sizes-en.svg)
+
+Start with **3× Standard**. At 75% size it matched 4× Sharpen, and both found 118 of 172 phrases. At half size, even the best setting found only 19. If you can get the original screenshot, use it.
+
+<details>
+<summary>Results by application, screenshot sources and test settings</summary>
+
+Each cell shows the number of English targets found in the original image → after Lite 3× Standard. The target count in each row applies to all four readers. Higher counts are better. The links point to the manuals that supplied the screenshots.
+
+| Application and source pages | Targets | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Audacity · [Quality](https://manual.audacityteam.org/man/quality_preferences.html), [Interface](https://manual.audacityteam.org/man/interface_preferences.html), [Import/Export](https://manual.audacityteam.org/man/import_export_preferences.html) | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
+| pgAdmin · [Users](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html), [Preferences](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html), [Backup](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
+| [Git graphical interfaces](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
+| [Wireshark main window](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
+| WinSCP · [Preferences](https://winscp.net/eng/docs/ui_preferences), [Panels](https://winscp.net/eng/docs/ui_pref_panels), [Editor](https://winscp.net/eng/docs/ui_pref_editor) | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+
+- **Scoring.** We reused a fixed set of 172 targets from earlier Lite tests. Each target counts once if it appears in full anywhere in the OCR output for its screenshot. We normalised Unicode to NFC and ignored whitespace, keeping case and punctuation. The score measures how often you can find a phrase. A match can come from another part of the image or span two lines. We did not measure character accuracy or verify field positions.
+- **Inputs.** The first chart uses the images at their published dimensions. The second also tests artificial reductions to 75% and 50% of the original width and height with Lanczos resampling. The last row adds JPEG compression at quality 65 with 4:2:0 subsampling before enhancement.
+- **Readers.** Windows OCR (en-US), PaddleOCR 3.8.0 (PP-OCRv5 mobile detector and English mobile recogniser) and Tesseract.js 6.0.1 (English, single block, PSM 6). For RapidOCR we used existing readings of these screenshots from the Lite 0.3.0 tests. That report lists RapidOCR 3.10.1 with PP-OCRv6 small. Results depend on the images, language and model settings.
+
+</details>
+
+## Install and open the desktop app
 
 Follow only the section for your operating system. You need internet access for installation. The commands download version 0.3.0 from GitHub, check the package hash and install the required libraries in a separate folder called `ocr-lite-env` in your home folder. You do not need Git, a source checkout or any programming experience.
 
@@ -96,7 +131,7 @@ python3 -m venv "$HOME/ocr-lite-env"
 "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
 ```
 
-Click **English** at the top right. The macOS installation path has been checked for package availability, but has not been run on a Mac.
+Click **English** at the top right. [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/runs/51932536687) verified installation, first launch, the example and relaunch on macOS 15 with both Intel and Apple silicon. The tests used Python with Tk already available and skipped the manual Python installer.
 
 ## Open it again
 
