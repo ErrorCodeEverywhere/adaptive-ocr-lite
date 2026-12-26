@@ -1,34 +1,162 @@
 # Adaptive OCR Corrector Lite 0.3.0
 
-[English](README.md) · [许可条款](LICENSE)
+[English](README.md) · [下载文件](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) · [版本记录](CHANGELOG.md) · [许可条款](LICENSE)
 
-用同一个处理核心准备截图、读取本地 OCR 结果、校对文字。可以单用前处理或后处理。内置规则只提供建议，默认不会改字。请对照原件检查编号、单位、正负号和小数点。
+把小字截图放大后交给常用的 OCR，或直接粘贴识别结果，逐项检查错字。第一次打开时，可以用内置示例试试，不需要准备图片或安装 OCR 引擎。
 
-### Windows 桌面（预览）
+## 安装并打开图形界面
 
-当前建议从本地 wheel 安装。若另行获得 Windows 便携包，解压时保留同级的 `_internal` 目录，双击 **Adaptive OCR Corrector Lite.exe**。这是 Windows x64 本地测试包，未签名。内含 Python 运行环境，Windows OCR 需要系统已有语言包。机器的 Windows 版本、应用包身份和设备策略会影响可用性。若无 Windows OCR，可继续导入文本或导出增强图。
+**[Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [已安装，直接打开](#以后怎么打开)**
 
-1. 拖入图片、选择打开图片（Ctrl+O），或粘贴图片。新用户默认三倍。四倍轻锐化与强锐化是手选项，超限时桌面会尝试较低倍率。放大查看只改变预览。
-2. 选择本地引擎和语言，点击识别对照（Ctrl+Enter）。增强模式会读两次，切换原图和增强结果时各自保留本次编辑。退出前分别另存（Ctrl+S）。原图模式只读一次。
-3. 也能复制增强图片（Windows）或保存 PNG，交给自己的识别器。任意 OCR 返回的文字可直接粘贴。导入或拖入 UTF-8 TXT、PaddleOCR JSON、RapidOCR JSON、Umi-OCR JSON 或 Tesseract 逐词 TSV。结构化导入只提取文字，不保留坐标或置信度。
-4. 勾选建议再应用，可以撤销、复制和另存。选中错词后记住纠错，保存词库。以后相同词会提示，无需训练。个人词条优先，星号标记个人建议。删词需在管理词库中删除并保存，撤销文档不会删除个人词条。
-5. 原版用户先在旧版导出词库，再在新版导入 TSV。新版不自动读取旧设置或执行旧配置中的 Python。Windows 设置和词库保存在当前用户 LocalAppData 下的 AdaptiveOCRLitePy 目录。macOS 使用 ~/Library/Application Support/AdaptiveOCRLite，Linux 使用 XDG_CONFIG_HOME 或 ~/.config 下的 adaptive-ocr-lite。词库和偏好以明文保存，勿存敏感内容。
+只看自己电脑对应的部分。首次安装需要联网，不用安装 Git、下载源码或编写程序。下面的命令会在你的个人文件夹里创建独立的 `ocr-lite-env` 文件夹，从 GitHub 下载 0.3.0、校验安装包并安装所需组件。
 
-### Python 用户
+建议使用仍受维护的 Python 版本。**一次复制一行**，粘贴后按回车，等它执行完再输入下一行。每个命令框右上角都有复制按钮。下载命令即使显示成几行，也要完整复制。使用时先不要关闭终端。如果看到报错，请先看[常见问题](#常见问题)。
 
-基础库和命令行要求 Python 3.9+。基础文本功能不依赖第三方包，不加载 Tk、图像库或 OCR 引擎。建议在独立虚拟环境中使用仍受维护的 Python 版本。从本地 wheel 所在目录选择一条安装命令。可选依赖如未预装，pip 需要访问软件源或本地依赖目录。
+### Windows
 
-```sh
-python -m pip install ./adaptive_ocr_lite-0.3.0-py3-none-any.whl
-python -m pip install "./adaptive_ocr_lite-0.3.0-py3-none-any.whl[image]"
-python -m pip install "./adaptive_ocr_lite-0.3.0-py3-none-any.whl[desktop,windows]"
+1. 点击 **开始**，搜索 **PowerShell**，正常打开即可。请确认窗口标题是 PowerShell。无需管理员权限。
+2. 输入 `python --version`，按回车。如果显示 Python 3.9 或更高版本，可以继续。若提示找不到命令或跳到下载页，请从 [Python 官网 Windows 下载页](https://www.python.org/downloads/windows/) 安装 Python。如果装的是 Python Install Manager，且还没有 Python，请在新开的 PowerShell 里执行 `py install 3.12`。如果用传统安装程序，请保留 Tcl/Tk 组件，看到 **Add Python to PATH** 请勾选。装好后重新打开 PowerShell，再检查版本。
+3. 依次执行下面三行。安装时会一并装好 Windows OCR 接口。
+
+**创建安装目录**
+
+```powershell
+python -m venv "$HOME\ocr-lite-env"
 ```
 
-- 无桌面服务器建议只选基础包或 image。图像功能需要 NumPy 和 Pillow。
-- Windows 直接识别使用 windows 组件。其他平台可以用现有的 RapidOCR，或只做前后处理。桌面需要支持 Tk 8.6 的 Python 与图形会话，拖放使用 tkinterdnd2。没有图形环境请用 CLI。
-- 在项目源码目录也可用 `python -m pip install ".[image]"`。桌面入口为 `adaptive-ocr-lite-gui` 或 `python -m adaptive_ocr_lite gui`。
+**安装 Lite**
 
-### Library
+```powershell
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**打开图形界面**
+
+```powershell
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m adaptive_ocr_lite gui
+```
+
+后两行开头的 `&` 也要复制。看到 **Adaptive OCR Corrector Lite** 窗口后，就可以[试用示例](#第一次打开后怎么用)。
+
+### Linux
+
+请在有图形桌面的电脑上打开 **终端**。Ubuntu 一般可以按 **Ctrl+Alt+T** 打开。
+
+1. 先安装 Python、独立环境工具和图形组件。**Ubuntu 或 Debian** 用户依次运行下面两行。如果提示输入密码，输入时屏幕不显示字符是正常的，输完按回车即可。
+
+   ```sh
+   sudo apt update
+   sudo apt install python3 python3-venv python3-tk
+   ```
+
+   **Fedora** 用户改用 `sudo dnf install python3 python3-pip python3-tkinter`。其他发行版请通过系统软件包管理器安装 Python 3、venv、pip 和 Tk。
+2. 输入 `python3 --version`，确认是 Python 3.9 或更高版本。接下来用普通用户运行以下三行，不要加 `sudo`。
+
+**创建安装目录**
+
+```sh
+python3 -m venv "$HOME/ocr-lite-env"
+```
+
+**安装 Lite**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**打开图形界面**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+```
+
+如果界面提示没有 Windows 语言包，仍可[试用示例](#第一次打开后怎么用)、校对文字和导出图片。没有图形桌面的服务器请使用[命令行](#命令行)。
+
+### macOS
+
+1. 如果已有 Python 3.9 或更高版本且包含 Tk，可跳过这一步。否则从 [Python 官网 macOS 下载页](https://www.python.org/downloads/macos/) 下载 **macOS 64-bit universal2 installer**，双击安装包并按提示完成安装。装好后打开 **访达 → 应用程序 → Python 3.x**（文件夹名随版本变化），双击 **Install Certificates.command**。
+2. 按 **Command+空格**，搜索 **终端** 并按回车。运行 `python3 --version` 检查版本。如果系统提示安装开发者工具，建议先完成上面的 Python 官网安装步骤，再重新打开终端。
+3. 依次执行下面三行，最后一行会打开图形界面。
+
+**创建安装目录**
+
+```sh
+python3 -m venv "$HOME/ocr-lite-env"
+```
+
+**安装 Lite**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**打开图形界面**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+```
+
+macOS 已检查 Intel 和 Apple 芯片环境的依赖包可用性，尚未在 Mac 实机运行。
+
+## 以后怎么打开
+
+**只需安装一次。** 请保留个人文件夹里的 `ocr-lite-env` 目录，不用每次重新下载，也不需要先切换到某个文件夹。
+
+- 在 **Windows** 上，按 **Win+R** 打开“运行”，粘贴下面整行并按回车。这个启动入口由 Python 安装时生成，无需另找 EXE 下载。
+
+  ```text
+  "%USERPROFILE%\ocr-lite-env\Scripts\adaptive-ocr-lite-gui.exe"
+  ```
+
+  如果窗口没有出现，打开 PowerShell，重新执行 Windows 安装步骤的最后一行，就能看到报错。
+- 在 **Linux 或 macOS** 上，打开终端，只需执行这一行。
+
+  ```sh
+  "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+  ```
+
+## 第一次打开后怎么用
+
+1. 点击右侧「文字校对」面板的 **试用示例**。如果显示英文，点右上角 **简体中文**。
+2. 勾选 `docurnent → document`，点击 **应用勾选项**，看看第一句有没有变化。再点 **撤销**，就能恢复原文。这一步不需要语言包或识别模型。
+3. 要处理自己的文字，点 **粘贴文字** 或 **导入**。要给现有 OCR 准备图片，点 **打开图片**，先用 **3× 放大 · 标准**，再点 **导出 PNG**，把保存的图片交给常用的 OCR。
+
+**直接从图片识别文字需要 OCR 引擎。** 在 Windows 上选择 **Windows OCR** 和图片中文字对应的语言，点击 **识别并对照**，在编辑区上方切换 **原图读数** 和 **增强读数**。两份草稿分别保留，退出前请分别另存。Linux 和 macOS 可以使用[已有的 RapidOCR](#限制与隐私) 直接识别。安装图形界面不会自动安装 RapidOCR 或下载模型。
+
+## 常见问题
+
+| 遇到的情况 | 解决办法 |
+|---|---|
+| 窗口里显示 `>>>` | 这是 Python 交互窗口。输入 `exit()` 并回车，再打开 PowerShell 或终端。 |
+| Windows 找不到 `python` | 试试 `py --version`。如果能显示合适版本，只将安装命令的第一行换成 `py -m venv "$HOME\ocr-lite-env"`。 |
+| 提示缺少 `tkinter`、`_tkinter` 或 `ensurepip` | 先按上面对应系统的步骤补装 Python、Tk 或 venv。用 `python -m tkinter`（Windows）或 `python3 -m tkinter`（Linux、macOS）检查，弹出小测试窗口即说明 Tk 可用。关掉小窗口，再执行三行安装命令。 |
+| 提示 `No module named adaptive_ocr_lite`、启动路径不存在或缺少依赖 | 重新执行本系统安装步骤，特别是包含方括号的完整下载命令。以后请使用上面写明的完整路径，不用单独激活环境。 |
+| 下载失败 | 检查能否打开 [GitHub 发布页](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) 和 [PyPI 依赖源](https://pypi.org/)。Mac 用户请检查证书安装步骤。如果提示哈希不符，请停止安装，核对发布页的校验清单。 |
+| **识别并对照** 是灰色的 | 先打开一张图片。Windows OCR 需要系统已安装对应的 OCR 语言包。其他系统可选择 **RapidOCR → 设置** 配置已有环境，也可以使用 **导出 PNG** 和 **粘贴文字**。 |
+
+Windows 直接识别受[微软桌面应用包身份要求](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr)影响。能打开图形界面不代表每台电脑都支持 Windows OCR。
+
+## 其他操作
+
+- 可拖入图片或粘贴截图。**放大查看** 只改变预览，不改变送给 OCR 的图片。Windows 还可直接复制处理后的图片。放大有时也会让原本正确的字出错，编号、单位、负号和小数点请对照原图。
+- 可导入 UTF-8 TXT、PaddleOCR JSON、RapidOCR JSON、Umi-OCR JSON 或 Tesseract 逐词 TSV。结构化导入只提取文字，忽略坐标和置信度。
+- 选中错词，点 **记住纠错**，输入正确写法并保存词库。个人词条优先，星号标记个人建议。删除词条需在 **管理词库** 中删除并保存，撤销文字不会删除词条。
+- 旧版用户先导出 TSV，再在新版导入。新版不自动读取旧设置。个人词库和偏好以明文保存在 Windows 的本地应用数据目录 `AdaptiveOCRLitePy`、macOS 的 `~/Library/Application Support/AdaptiveOCRLite`，或 Linux 的 `XDG_CONFIG_HOME`（默认 `~/.config`）下的 `adaptive-ocr-lite`。请勿存入敏感信息。
+
+## Python 库与命令行
+
+普通桌面用户可以跳过以下部分。开发者可在独立的 Python 环境中，从包含 `pyproject.toml` 的源码目录选择一条命令安装。基础文字校对和导入只需 Python 标准库。
+
+| 用途 | 安装命令 |
+|---|---|
+| 仅文字校对和导入 | `python -m pip install .` |
+| 图像增强 | `python -m pip install ".[image]"` |
+| 图形界面 | `python -m pip install ".[desktop]"` |
+| 图形界面及 Windows OCR | `python -m pip install ".[desktop,windows]"` |
+
+如果使用本地 wheel，可把点号换成文件路径，例如 `python -m pip install "./adaptive_ocr_lite-0.3.0-py3-none-any.whl[image]"`。
+
+### Python 示例
 
 ```python
 from adaptive_ocr_lite import Words, apply, enhance, save_png
@@ -60,9 +188,9 @@ text = read_text("existing.json")
 
 也可以将 `enhance` 返回的 RGB Pillow 图像直接传给已有 OCR。RapidOCR 可用 `read_images([image], engine="rapidocr", python=interpreter)`，其中 interpreter 为受信任的绝对路径。
 
-### CLI
+### 命令行
 
-Windows 便携包可将下列 `python -m adaptive_ocr_lite` 换成同目录的 `.\adaptive-ocr-lite.exe`。安装库后也可以直接运行 `adaptive-ocr-lite`。
+以下示例假定你已在当前 Python 环境安装 Lite。如果使用前面的桌面安装方式，请将每行开头的 `python` 换成 PowerShell 的 `& "$HOME\ocr-lite-env\Scripts\python.exe"` 或终端的 `"$HOME/ocr-lite-env/bin/python"`。
 
 ```sh
 python -m adaptive_ocr_lite --help
@@ -78,13 +206,12 @@ python -m adaptive_ocr_lite forget docurnent --dictionary my-terms.tsv
 
 `review` 不传文件时从标准输入读取 UTF-8，支持 `--format txt|json|tsv`。默认输出原文与建议 JSON，显式添加 `--apply` 才接受全部当前建议。输出到新文件可用 `-o`，已有输出文件不会被覆盖。修改已有词条需显式使用 `--replace`。CLI 不读取桌面词库，除非指定路径。
 
-### 限制与隐私
+## 限制与隐私
 
 - 倍率 `original` 原图、`large` 两倍、`standard` 三倍、`sharp` 四倍锐化、`light` 四倍轻锐化。增强图带白边。单图最多 1,600 万像素、文件 64 MB。库和 CLI 对超限倍率报错。读入静态图或第一帧。预处理无法恢复所有模糊笔画。
 - OCR 输出文件上限 4 MB。个人词库为 UTF-8 TSV，每行「原词 + 一个制表符 + 正确写法」，最多 1,000 条。每词最多 48 个 UTF-16 单元，允许字母、汉字、组合符号和内部空格。英文区分大小写。连续汉字间的空格会被容忍。最多显示 200 条建议。对代码和标识符的保护可能漏检。
 - RapidOCR 3.x 需要用户已有的可信 Python 环境。一般只需指定解释器。若安装目录分离，可在设置或 CLI 的 `--module` 指定包内 rapidocr/__init__.py。其 models 目录中名称含 det、cls、rec 的 ONNX 文件应各有一个。每组最多两张图，共用一次进程和模型加载，超时 90 秒。Lite 不自动安装或下载模型。第三方进程会收到图像，不能将其当作网络沙箱。只用可信环境。系统剪贴板可能保留操作记录。
 
-
-### 授权范围
+## 授权范围
 
 Lite 自有代码和文档按 [MIT + NO CLAUDE 1.0](LICENSE) 提供，含主体排除与下游传递条款。第三方依赖与外部模型保留其各自的许可。使用和再分发前请阅读全文。

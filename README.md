@@ -1,17 +1,155 @@
 # Adaptive OCR Corrector Lite 0.3.0
 
-[中文说明](README.zh-CN.md) · [Changes](CHANGELOG.md) · [Licence](LICENSE)
+[简体中文](README.zh-CN.md) · [Download files](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) · [Changes](CHANGELOG.md) · [Licence](LICENSE)
 
-Prepare a screenshot for your existing OCR engine, or review text it has already returned. The Python library, command line and desktop app use the same image and text routines. Text review works offline with the Python standard library alone.
+Enlarge a screenshot for your usual OCR tool, compare two readings, or review text you have already copied. You can try the desktop app without an OCR engine or a sample image.
 
-## Try it on a word
+## Install and open the desktop app
 
-From a local checkout, use Python 3.9 or later. A maintained Python release is recommended. Run these commands in a virtual environment.
+**[Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)**
+
+Follow only the section for your operating system. You need internet access for installation. The commands download version 0.3.0 from GitHub, check the package hash and install the required libraries in a separate folder called `ocr-lite-env` in your home folder. You do not need Git, a source checkout or any programming experience.
+
+Use a maintained version of Python where possible. Copy each command **one line at a time**, press Enter and wait for it to finish. Use the copy button at the top right of each command box. The long download command is a single line. Keep the terminal open while the app runs. If you see an error, stop and check [Troubleshooting](#troubleshooting).
+
+### Windows
+
+1. Open **Start**, search for **PowerShell** and open it normally. Use a regular PowerShell window. You do not need administrator access.
+2. Run `python --version`. If you see Python 3.9 or newer, continue. If the command fails or opens a download page, install Python from [python.org for Windows](https://www.python.org/downloads/windows/). If you installed the Python Install Manager and still need Python, run `py install 3.12` in a new PowerShell window. If you use a traditional installer, keep Tcl/Tk enabled. If the installer offers **Add Python to PATH**, tick it. Reopen PowerShell and check the version again.
+3. Run these three lines. The installation includes Windows OCR support.
+
+**Create the app folder**
+
+```powershell
+python -m venv "$HOME\ocr-lite-env"
+```
+
+**Install Lite**
+
+```powershell
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m pip install "adaptive-ocr-lite[desktop,windows] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**Open the desktop app**
+
+```powershell
+& "$HOME\ocr-lite-env\Scripts\python.exe" -m adaptive_ocr_lite gui
+```
+
+Keep the `&` at the start of the last two lines. The window starts in Chinese. Click **English** at the top right, then [try the example](#try-the-example).
+
+### Linux
+
+Use **Terminal** in a graphical desktop session. On Ubuntu, **Ctrl+Alt+T** opens it.
+
+1. Install Python, its environment tool and Tk for the window. On **Ubuntu or Debian**, run the following commands. If asked for your password, type it and press Enter even if no characters appear.
+
+   ```sh
+   sudo apt update
+   sudo apt install python3 python3-venv python3-tk
+   ```
+
+   On **Fedora**, use `sudo dnf install python3 python3-pip python3-tkinter` instead. On other distributions, install Python 3, venv, pip and Tk with your system package manager.
+2. Run `python3 --version` and check for Python 3.9 or newer. Run the next three commands as your regular user, without `sudo`.
+
+**Create the app folder**
 
 ```sh
-python -m pip install .
-python -m adaptive_ocr_lite --help
+python3 -m venv "$HOME/ocr-lite-env"
 ```
+
+**Install Lite**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**Open the desktop app**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+```
+
+Click **English** at the top right. If the app reports no Windows language packs, [try the example](#try-the-example) anyway. For a server without a desktop, use the [command line](#use-the-command-line) instead.
+
+### macOS
+
+1. Install the standard **macOS 64-bit universal2 installer** from [python.org for macOS](https://www.python.org/downloads/macos/). If you already have Python 3.9 or newer with Tk, skip this step. After a new installation, open **Finder → Applications → Python 3.x** (your version) and double-click **Install Certificates.command**.
+2. Press **Command+Space**, type **Terminal** and press Return. Run `python3 --version` to check the version. If macOS offers to install developer tools, use the Python installer above and reopen Terminal.
+3. Run the following lines. The last line opens the desktop app.
+
+**Create the app folder**
+
+```sh
+python3 -m venv "$HOME/ocr-lite-env"
+```
+
+**Install Lite**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m pip install "adaptive-ocr-lite[desktop] @ https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v0.3.0/adaptive_ocr_lite-0.3.0-py3-none-any.whl#sha256=40339dbb81a266c05d58fe175d7e3bfebdef6afbd1af989e62730335f4e3bc0b"
+```
+
+**Open the desktop app**
+
+```sh
+"$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+```
+
+Click **English** at the top right. The macOS installation path has been checked for package availability, but has not been run on a Mac.
+
+## Open it again
+
+**You only install once.** Keep the `ocr-lite-env` folder in place. You can open Lite from any folder.
+
+- On **Windows**, press **Win+R**, paste the line below and press Enter. Python created this launcher during installation. You do not need to download a separate EXE.
+
+  ```text
+  "%USERPROFILE%\ocr-lite-env\Scripts\adaptive-ocr-lite-gui.exe"
+  ```
+
+  To see any startup errors, open PowerShell and run the last Windows installation line again.
+- On **Linux or macOS**, open Terminal and run this one line.
+
+  ```sh
+  "$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite gui
+  ```
+
+## Try the example
+
+1. Click **English** at the top right if needed. Click **Example** in the **Text review** panel.
+2. Tick the suggestion for `docurnent → document` and click **Apply selected**. Check the first sentence, then click **Undo**. This tests the editor without a language pack or model.
+3. To review your own text, click **Paste text** or **Import**. To prepare an image, choose **Open image**, keep **3× Standard** and click **Save PNG**. Feed the new PNG to your preferred OCR tool.
+
+**Reading images directly** requires an OCR engine. On Windows, choose **Windows OCR**, select the language of the image and click **Compare**. Switch between **Original OCR** and **Enhanced OCR** above the editor. Save the two drafts separately. On Linux or macOS, use an existing [RapidOCR installation](#use-your-own-reader) for direct recognition. The desktop installation does not include RapidOCR or models. You can always review pasted text and export PNGs without an engine.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| A prompt showing `>>>` | You opened the Python interpreter. Type `exit()` and press Enter, then use PowerShell or Terminal. |
+| Windows cannot find `python` | Try `py --version`. If that works, replace only the first installation line with `py -m venv "$HOME\ocr-lite-env"`. |
+| `No module named tkinter`, `_tkinter` or `ensurepip` | Install the Python/Tk prerequisites for your system above. Check that `python -m tkinter` (Windows) or `python3 -m tkinter` (Linux/macOS) opens a small test window. Close it, then repeat the three installation lines. |
+| `No module named adaptive_ocr_lite`, a missing launcher or missing dependencies | Repeat the installation lines for your system, including the long line with the brackets. Use the exact path under **Open it again**. No activation command is needed. |
+| The download fails | Check access to [GitHub Releases](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v0.3.0) and [PyPI](https://pypi.org/). On macOS, check the certificate step. If the hash check fails, stop and verify the download against the release checksums. |
+| **Compare** is disabled | Open an image first. Windows OCR needs an installed OCR language pack. Elsewhere choose **RapidOCR → Setup** if you have it, or use **Save PNG** and **Paste text**. |
+
+The Windows reader is subject to [Microsoft’s desktop package identity requirements](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr). A working GUI does not guarantee that the Windows reader is supported on every system.
+
+## Library and command line
+
+The sections below are optional. Use the commands in your own Python environment. If you followed the desktop steps above, replace `adaptive-ocr-lite` at the start of a command with `& "$HOME\ocr-lite-env\Scripts\python.exe" -m adaptive_ocr_lite` in PowerShell or `"$HOME/ocr-lite-env/bin/python" -m adaptive_ocr_lite` in Terminal.
+
+For a local source checkout, run one of the following in the directory containing `pyproject.toml`. Text review and import use the Python standard library only.
+
+| Use | Installation |
+|---|---|
+| Text review and import | `python -m pip install .` |
+| Image preparation | `python -m pip install ".[image]"` |
+| Desktop | `python -m pip install ".[desktop]"` |
+| Desktop with Windows OCR | `python -m pip install ".[desktop,windows]"` |
+
+### Try it on a word
 
 ```python
 from adaptive_ocr_lite import Words, apply
@@ -27,20 +165,7 @@ if suggestions and suggestions[0].source == "docurnent":
 
 The suggested correction is `document`. The original text stays unchanged until you apply a selection. Inspect identifiers, signs, decimal points and units against the original. Protection for code and numeric strings is best effort.
 
-## Choose an installation
-
-| Use | From the source directory | Requirements |
-|---|---|---|
-| Text review and import | `python -m pip install .` | Python 3.9+ |
-| Image preparation | `python -m pip install ".[image]"` | Pillow and NumPy |
-| Desktop | `python -m pip install ".[desktop]"` | Python with Tk 8.6 and a graphical session |
-| Desktop with Windows OCR | `python -m pip install ".[desktop,windows]"` | Windows, WinRT bindings and an installed OCR language pack |
-
-For a local wheel, replace the dot with the wheel path. For example, run `python -m pip install "./adaptive_ocr_lite-0.3.0-py3-none-any.whl[image]"`. Installing extras may require package downloads. The app does not download OCR models.
-
-On Linux or macOS, use the library or CLI without a desktop. Image clipboard support varies by platform. Copying an enhanced bitmap directly to the clipboard is Windows-specific. Export PNGs for a portable workflow. The Windows OCR adapter depends on [Microsoft’s desktop package identity requirements](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr). Test it in your target deployment. A portable Windows preview is not a supported enterprise deployment.
-
-## Use the command line
+### Use the command line
 
 ```sh
 adaptive-ocr-lite prepare input.png prepared.png --mode standard
@@ -55,7 +180,7 @@ adaptive-ocr-lite gui
 
 `review` accepts UTF-8 TXT, common PaddleOCR, RapidOCR and Umi-OCR JSON layouts, and Tesseract word-level TSV. It also reads UTF-8 stdin. It returns the text and suggestions as JSON. Use `--apply` only if you intend to accept every returned suggestion. Use `-o` for a new output file. Imports omit coordinates and confidence scores.
 
-## Use your own reader
+### Use your own reader
 
 ```python
 from adaptive_ocr_lite import enhance, save_png
