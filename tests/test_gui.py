@@ -18,6 +18,12 @@ if GUI_AVAILABLE:
     from adaptive_ocr_lite import gui
 
 
+def tearDownModule():
+    # Collect the last destroyed Tk root on this thread before a later OCR
+    # test can trigger cyclic garbage collection from a worker thread.
+    gc.collect()
+
+
 def named(parent, name):
     for child in parent.winfo_children():
         if child.winfo_name() == name:

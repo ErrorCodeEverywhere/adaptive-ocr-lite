@@ -19,6 +19,14 @@ def exercise():
         return
     assert all(mode == "auto" for mode in app.modes.values())
     app.switch()
+    if sys.platform == "win32" and app.language.get():
+        app.load(Image.new("RGB", (190, 90), "white"))
+        yield
+        assert app.engine_key == "windows" and app.actual_mode == "standard"
+        app.buttons["read"].invoke()
+        yield
+        assert app.ocr and len(app.drafts) == 2
+        print("Windows OCR compared both images in the live window", flush=True)
     app.engine.current(gui.ENGINES.index("tesseract"))
     app.engine.event_generate("<<ComboboxSelected>>")
     app.load(Image.new("RGB", (110, 34), "white"))
