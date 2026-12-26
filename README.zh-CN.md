@@ -6,38 +6,45 @@
 
 **安装与启动** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [已安装，直接打开](#以后怎么打开)
 
-## 增强前后能多认出多少文字？
+## 小字截图怎么选增强模式？
 
-从五款软件的使用手册中选取 15 张截图，预先选定 172 个英文词或短语。**Windows OCR 直接识别原图能找到 127 项，用 Lite 三倍放大后能找到 148 项**，其中找回 23 项，丢失 2 项。下图每一行都使用同一个引擎和相同设置，只改变输入图片。
+我们从五款软件的使用手册中选了 15 张截图，预先列出 172 个英文词或短语。每个引擎都读同一批截图，看看能完整找到其中多少个。
 
-![同一批截图的 172 项英文目标，原图与 Lite 三倍增强后的命中数。Windows OCR 从 127 到 148，RapidOCR 从 160 到 164，PaddleOCR 从 164 到 166，Tesseract.js 从 75 到 139。](docs/results/readers-zh.svg)
+**100% 是截图发布时的原尺寸，75% 是把宽和高都缩至原来的 75%**。例如，一张 816 × 484 像素的截图缩小后是 612 × 363 像素。图中的 2×、3× 和 4× 都从该行的输入尺寸开始放大。
 
-例如，Windows OCR 把 pgAdmin 里的 `Username` 读成了 `Serna m e`，放大后读对了。但在 Audacity 里，原本读对的 `MIDI Devices` 放大后变成了 `MIDl Devices`，最后一个大写 `I` 变成了小写 `l`。**遇到编号或数字，建议对照原图和两次读数再复制。**
+![原尺寸和缩至 75% 的截图上，四种 OCR 在未增强、两倍放大、三倍标准、四倍轻锐化和四倍锐化下的整图文字命中率。每格 172 项，绿色标出每行最高值。](docs/results/sizes-zh.svg)
 
-Lite 可以直接调用 Windows OCR 和已安装的 RapidOCR。测试 PaddleOCR 和 Tesseract.js 时，我们先用 Lite 导出增强后的 PNG，再交给各自的引擎识别。图中没有计入文字纠错的效果。想单独试试纠错，可以打开[内置示例](#第一次打开后怎么用)，查看 `docurnent` → `document` 等建议。
+- **Windows OCR** 可以先试 **3× 放大 · 标准**。截图缩至 75% 时，命中数从 31 项增至 118 项。
+- **Tesseract.js** 识别缩小的截图时，可以试 **4× 放大 · 轻锐化**。同一批 75% 尺寸的截图，未增强命中 30 项，三倍标准命中 120 项，四倍轻锐化命中 128 项。
+- **RapidOCR 和 PaddleOCR** 可以先读原图。原尺寸下，未增强就分别命中 160 和 164 项。如果截图缩至 75% 后出现漏字，这组测试中 RapidOCR 用 **4× 放大 + 锐化** 命中最多（161 项），PaddleOCR 则用 **2× 放大** 命中最多（159 项）。
 
-### 图片缩小后，哪种模式更合适？
-
-![Windows OCR 五种设置对比，每档 172 项。三倍标准增强让 75% 尺寸的命中数从 31 增至 118，半尺寸从 2 增至 19，半尺寸再压缩成 JPEG 后从 0 增至 12。](docs/results/sizes-zh.svg)
-
-建议先试 **3× 放大 · 标准**。图片缩到 75% 时，三倍标准和四倍锐化都命中了 118 项。缩到一半后，表现最好的模式也只找到 19 项。如果能拿到原始截图，优先用原图。
+Lite 能直接调用 Windows OCR 和已安装的 RapidOCR。使用 PaddleOCR 或 Tesseract.js 时，先在 Lite 中点击 **导出 PNG**，再把图片交给原来的 OCR。图中只比较图像增强，文字纠错可通过[内置示例](#第一次打开后怎么用)单独体验。
 
 <details>
-<summary>展开查看各软件的结果、截图来源和测试方法</summary>
+<summary>查看默认 3× 模式找回和丢失的项数，以及各款软件的实测结果</summary>
 
-表中箭头左侧是原图命中数，右侧是同一引擎经 Lite 三倍标准增强后的命中数，越高越好。每行的「目标数」是四个引擎各自能命中的上限。点击软件名或页面名可查看截图来源。
+![同一组 172 项目标，未增强到三倍标准。原尺寸下 Windows OCR 127 到 148、RapidOCR 160 到 164、PaddleOCR 164 到 166、Tesseract.js 75 到 139。缩至 75% 后依次为 31 到 118、158 到 160、155 到 158、30 到 120。](docs/results/readers-zh.svg)
 
-| 软件与截图来源 | 目标数 | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Audacity · [质量](https://manual.audacityteam.org/man/quality_preferences.html)、[界面](https://manual.audacityteam.org/man/interface_preferences.html)、[导入与导出](https://manual.audacityteam.org/man/import_export_preferences.html) | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
-| pgAdmin · [用户](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html)、[首选项](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html)、[备份](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
-| [Git 图形界面](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
-| [Wireshark 主窗口](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
-| WinSCP · [首选项](https://winscp.net/eng/docs/ui_preferences)、[面板](https://winscp.net/eng/docs/ui_pref_panels)、[编辑器](https://winscp.net/eng/docs/ui_pref_editor) | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+**复制编号前请对照原图。** 在原尺寸截图上，Windows OCR 将 pgAdmin 的 `Username` 读成 `Serna m e`，放大后读对了。但在 Audacity 里，原本读对的 `MIDI Devices` 放大后变成了 `MIDl Devices`，最后一个大写 `I` 变成了小写 `l`。
 
-- **计分方法。** 沿用 Lite 早期测试预先选定的 172 项文字。只要目标完整出现在对应截图的整图识别结果中，就记一次命中。统一采用 Unicode NFC，忽略空白，区分大小写和标点。这个指标反映能否搜到指定文字。其他位置的同名文字或跨行拼接也可能命中，不能据此判断逐字准确率或字段位置是否正确。
-- **图片处理。** 第一张图使用手册发布的图片尺寸。第二张图另外用 Lanczos 把宽高分别缩至原来的 75% 和 50%。最后一行在半尺寸基础上增加 JPEG 压缩，质量设为 65，色度抽样为 4:2:0，然后再测试各增强模式。
-- **测试环境。** Windows OCR（en-US）、PaddleOCR 3.8.0（PP-OCRv5 移动版检测模型和英文移动版识别模型）、Tesseract.js 6.0.1（英文，单个文本块，PSM 6）。RapidOCR 沿用 Lite 0.3.0 验收时的同图读数，当时的测试报告记录为 RapidOCR 3.10.1 和 PP-OCRv6 small。换一批图片、语言或模型，结果会有变化。
+下表按软件和输入尺寸列出 **未增强 → Lite 三倍标准** 的命中数，越高越好。「目标数」是该行每个引擎测试的英文词或短语总数。点击链接可查看截图来源。
+
+| 软件与截图来源 | 输入尺寸 | 目标数 | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Audacity · [质量](https://manual.audacityteam.org/man/quality_preferences.html)、[界面](https://manual.audacityteam.org/man/interface_preferences.html)、[导入与导出](https://manual.audacityteam.org/man/import_export_preferences.html) | 100% | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
+| Audacity | 75% | 35 | 1 → 28 | 32 → 33 | 30 → 32 | 3 → 30 |
+| pgAdmin · [用户](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html)、[首选项](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html)、[备份](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 100% | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
+| pgAdmin | 75% | 46 | 25 → 43 | 41 → 41 | 41 → 41 | 18 → 38 |
+| [Git 图形界面](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 100% | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
+| Git | 75% | 40 | 0 → 7 | 35 → 35 | 36 → 35 | 3 → 17 |
+| [Wireshark 主窗口](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 100% | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
+| Wireshark | 75% | 12 | 0 → 7 | 12 → 12 | 12 → 12 | 0 → 8 |
+| WinSCP · [首选项](https://winscp.net/eng/docs/ui_preferences)、[面板](https://winscp.net/eng/docs/ui_pref_panels)、[编辑器](https://winscp.net/eng/docs/ui_pref_editor) | 100% | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+| WinSCP | 75% | 39 | 5 → 33 | 38 → 39 | 36 → 38 | 6 → 27 |
+
+- **计分方法。** 沿用 Lite 之前测试中预先选定的 172 项英文文字。每项只要完整出现在对应截图的识别结果里，就记一次命中。文字统一为 Unicode NFC，忽略空白，区分大小写和标点。其他位置的同名文字或跨行拼接也可能命中，因此命中率不能衡量逐字准确率或字段定位是否正确。
+- **输入和设置。** 使用 Lanczos 重采样生成缩小图。每个引擎的识别设置保持不变，两种尺寸分别计分。倍率指 Lite 对图片内容的放大倍数。OCR 引擎还可能调整尺寸。例如，PaddleOCR 将一张经 4× 放大后宽 4,328 像素的图片缩到了 4,000 像素以内。
+- **识别引擎。** Windows OCR（en-US）、RapidOCR 3.10.1（PP-OCRv6 small）、PaddleOCR 3.8.0（PP-OCRv5 移动版检测模型和英文移动版识别模型）、Tesseract.js 6.0.1（英文，单个文本块，PSM 6）。不同图片、语言和模型的结果可能不同。
 
 </details>
 

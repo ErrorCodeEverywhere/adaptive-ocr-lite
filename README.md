@@ -6,38 +6,45 @@ Enlarge a screenshot for your usual OCR tool, compare two readings, or review te
 
 **Install or reopen the app** · [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [Already installed?](#open-it-again)
 
-## What changes after enhancement?
+## Which mode should I use for small text?
 
-Across 15 screenshots from the manuals of five applications, **Windows OCR found 148 of 172 target phrases with Lite, up from 127**. With 3× Standard, it found 23 previously missed phrases and lost two it had read correctly. Each row below compares the same reader and settings on the same screenshots. Only the input image changed.
+We selected 172 English words and phrases from 15 screenshots in five software manuals. Each reader saw the same screenshots. We counted how many of the phrases appeared in full in its output.
 
-![Original to Lite 3×, matches out of 172. Windows OCR 127 to 148, RapidOCR 160 to 164, PaddleOCR 164 to 166, Tesseract.js 75 to 139.](docs/results/readers-en.svg)
+**100% is the size published in the manual. At 75%, both width and height are three quarters of the original.** For example, an 816 × 484 pixel screenshot becomes 612 × 363 pixels. The 2×, 3× and 4× modes enlarge the input shown in each row.
 
-Windows OCR read the pgAdmin label `Username` as `Serna m e` on the original and got it right after enlargement. On an Audacity screenshot, it read `MIDI Devices` correctly at first, then changed the last uppercase `I` to a lowercase `l`. **Check both readings before copying IDs or numbers.**
+![Whole-image phrase hit rates for four OCR engines at 100% and 75% input size, with no enhancement, 2× Large, 3× Standard, 4× Light sharpen and 4× Sharpen. Each cell covers 172 targets. Green marks each row’s highest rate.](docs/results/sizes-en.svg)
 
-Lite can call Windows OCR and an existing RapidOCR installation directly. For PaddleOCR and Tesseract.js, we exported the enhanced PNG and ran each reader separately. The charts exclude text corrections. To try that step, open [the built-in example](#try-the-example) and review suggestions such as `docurnent` → `document`.
+- **Windows OCR.** Try **3× Standard** first. At 75% size, it raised the number of matches from 31 to 118 out of 172.
+- **Tesseract.js.** Try **4× Light sharpen** on reduced screenshots. At 75% size, the reader found 30 targets without enhancement, 120 with 3× Standard and 128 with 4× Light sharpen.
+- **RapidOCR and PaddleOCR.** Start with the original image. At full size, they already found 160 and 164 targets respectively. If the 75% copy is missing text, try **4× Sharpen** for RapidOCR or **2× Large image** for PaddleOCR. These settings gave each reader its highest count at 75% on this set (161 and 159 matches respectively).
 
-### How small is too small?
-
-![Windows OCR with five Lite settings. At 75% size, 3× Standard raised matches from 31 to 118 out of 172. At half size it raised matches from 2 to 19, or from 0 to 12 with JPEG compression.](docs/results/sizes-en.svg)
-
-Start with **3× Standard**. At 75% size it matched 4× Sharpen, and both found 118 of 172 phrases. At half size, even the best setting found only 19. If you can get the original screenshot, use it.
+Lite can call Windows OCR and an existing RapidOCR installation directly. For PaddleOCR or Tesseract.js, choose **Save PNG** in Lite, then open the saved image in your usual OCR tool. The charts cover image enhancement alone. Try text correction separately with [the built-in example](#try-the-example).
 
 <details>
-<summary>Results by application, screenshot sources and test settings</summary>
+<summary>See what 3× Standard gained and lost, with results by application</summary>
 
-Each cell shows the number of English targets found in the original image → after Lite 3× Standard. The target count in each row applies to all four readers. Higher counts are better. The links point to the manuals that supplied the screenshots.
+![Matches out of 172 before and after 3× Standard. At 100%, Windows OCR 127 to 148, RapidOCR 160 to 164, PaddleOCR 164 to 166, Tesseract.js 75 to 139. At 75%, the same readers scored 31 to 118, 158 to 160, 155 to 158 and 30 to 120.](docs/results/readers-en.svg)
 
-| Application and source pages | Targets | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Audacity · [Quality](https://manual.audacityteam.org/man/quality_preferences.html), [Interface](https://manual.audacityteam.org/man/interface_preferences.html), [Import/Export](https://manual.audacityteam.org/man/import_export_preferences.html) | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
-| pgAdmin · [Users](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html), [Preferences](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html), [Backup](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
-| [Git graphical interfaces](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
-| [Wireshark main window](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
-| WinSCP · [Preferences](https://winscp.net/eng/docs/ui_preferences), [Panels](https://winscp.net/eng/docs/ui_pref_panels), [Editor](https://winscp.net/eng/docs/ui_pref_editor) | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+**Check identifiers against the original image.** On the full-size pgAdmin screenshot, Windows OCR read `Username` as `Serna m e` and got it right after enlargement. On an Audacity screenshot, it read `MIDI Devices` correctly at first, then changed the last uppercase `I` to a lowercase `l`.
 
-- **Scoring.** We reused a fixed set of 172 targets from earlier Lite tests. Each target counts once if it appears in full anywhere in the OCR output for its screenshot. We normalised Unicode to NFC and ignored whitespace, keeping case and punctuation. The score measures how often you can find a phrase. A match can come from another part of the image or span two lines. We did not measure character accuracy or verify field positions.
-- **Inputs.** The first chart uses the images at their published dimensions. The second also tests artificial reductions to 75% and 50% of the original width and height with Lanczos resampling. The last row adds JPEG compression at quality 65 with 4:2:0 subsampling before enhancement.
-- **Readers.** Windows OCR (en-US), PaddleOCR 3.8.0 (PP-OCRv5 mobile detector and English mobile recogniser) and Tesseract.js 6.0.1 (English, single block, PSM 6). For RapidOCR we used existing readings of these screenshots from the Lite 0.3.0 tests. That report lists RapidOCR 3.10.1 with PP-OCRv6 small. Results depend on the images, language and model settings.
+Each cell below shows matches **without enhancement → with Lite 3× Standard** at the same input size. Higher counts are better. The Targets column gives the number of English words or phrases tested per reader in each row. The links point to the source manuals.
+
+| Application and source pages | Input size | Targets | Windows OCR | RapidOCR | PaddleOCR | Tesseract.js |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Audacity · [Quality](https://manual.audacityteam.org/man/quality_preferences.html), [Interface](https://manual.audacityteam.org/man/interface_preferences.html), [Import/Export](https://manual.audacityteam.org/man/import_export_preferences.html) | 100% | 35 | 31 → 32 | 33 → 33 | 35 → 35 | 11 → 27 |
+| Audacity | 75% | 35 | 1 → 28 | 32 → 33 | 30 → 32 | 3 → 30 |
+| pgAdmin · [Users](https://www.pgadmin.org/docs/pgadmin4/9.19/user_management.html), [Preferences](https://www.pgadmin.org/docs/pgadmin4/9.19/preferences.html), [Backup](https://www.pgadmin.org/docs/pgadmin4/9.19/backup_dialog.html) | 100% | 46 | 39 → 44 | 41 → 41 | 41 → 41 | 25 → 40 |
+| pgAdmin | 75% | 46 | 25 → 43 | 41 → 41 | 41 → 41 | 18 → 38 |
+| [Git graphical interfaces](https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces) | 100% | 40 | 14 → 24 | 38 → 39 | 38 → 39 | 11 → 28 |
+| Git | 75% | 40 | 0 → 7 | 35 → 35 | 36 → 35 | 3 → 17 |
+| [Wireshark main window](https://www.wireshark.org/docs/wsug_html_chunked/ChUseMainWindowSection.html) | 100% | 12 | 9 → 10 | 12 → 12 | 12 → 12 | 3 → 9 |
+| Wireshark | 75% | 12 | 0 → 7 | 12 → 12 | 12 → 12 | 0 → 8 |
+| WinSCP · [Preferences](https://winscp.net/eng/docs/ui_preferences), [Panels](https://winscp.net/eng/docs/ui_pref_panels), [Editor](https://winscp.net/eng/docs/ui_pref_editor) | 100% | 39 | 34 → 38 | 36 → 39 | 38 → 39 | 25 → 35 |
+| WinSCP | 75% | 39 | 5 → 33 | 38 → 39 | 36 → 38 | 6 → 27 |
+
+- **Scoring.** We reused 172 English targets selected for earlier Lite tests. Each target counts once if it appears in full anywhere in the OCR output for its screenshot. We normalised Unicode to NFC and ignored whitespace, keeping case and punctuation. A match can come from another part of the image or span two lines. This test measures phrase retrieval. It does not verify character accuracy or field positions.
+- **Inputs and settings.** We made the 75% copies with Lanczos resampling and scored each size separately, keeping each reader’s settings fixed. The multipliers describe how much Lite enlarges the image content. Readers can resize it again. For example, PaddleOCR scaled a 4,328-pixel-wide image from a 4× test to fit its 4,000-pixel limit.
+- **Readers.** Windows OCR (en-US), RapidOCR 3.10.1 (PP-OCRv6 small), PaddleOCR 3.8.0 (PP-OCRv5 mobile detector and English mobile recogniser) and Tesseract.js 6.0.1 (English, single block, PSM 6). Results depend on the images, language and models.
 
 </details>
 

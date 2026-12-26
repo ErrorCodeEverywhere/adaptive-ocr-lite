@@ -1,66 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="536" viewBox="0 0 1000 536" role="img" aria-labelledby="title desc">
-<title id="title">How many target phrases did each reader find?</title><desc id="desc">15 software screenshots  ·  172 English targets  ·  Same reader before and after 3× enhancement</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="506" viewBox="0 0 1080 506" role="img" aria-labelledby="title desc">
+<title id="title">What did 3× Standard recover or lose?</title><desc id="desc">15 screenshots · 172 English targets per cell · Matches before → after, with gains and losses below</desc>
 <g font-family="Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" style="font-variant-numeric:tabular-nums">
-<rect x="0" y="0" width="1000" height="536" fill="#0e2032" rx="16"/>
+<rect x="0" y="0" width="1080" height="506" rx="18" fill="#0e2032"/>
 <path d="M32 34v-7h7m12 0h7v7m0 10v7h-7m-12 0h-7v-7M38 35h14m-14 5h14m-14 5h8" stroke="#5be5cd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-<text x="72" y="45" fill="#83e4d9" font-size="16" font-weight="650" text-anchor="start" letter-spacing="1.15">ADAPTIVE OCR CORRECTOR   /   LITE 0.3.0</text>
-<text x="968" y="45" fill="#b5cada" font-size="16" font-weight="600" text-anchor="end" letter-spacing="0.9">01   /   MATCHED INPUTS</text>
-<text x="32" y="93" fill="#fbfdff" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">How many target phrases did each reader find?</text>
-<text x="32" y="126" fill="#c4d7e6" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">15 software screenshots  ·  172 English targets  ·  Same reader before and after 3× enhancement</text>
-<rect x="20" y="150" width="960" height="44" fill="#192f44" rx="7"/>
-<text x="32" y="179" fill="#b9ccdd" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">Reader</text>
-<text x="240" y="179" fill="#b9ccdd" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">Original</text>
-<text x="490" y="179" fill="#b9ccdd" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">Lite 3×</text>
-<text x="735" y="179" fill="#b9ccdd" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">Change (pp)</text>
-<text x="961" y="179" fill="#b9ccdd" font-size="17" font-weight="600" text-anchor="end" letter-spacing="0">Gained / lost</text>
-<text x="32" y="239" fill="#f2f8ff" font-size="22" font-weight="620" text-anchor="start" letter-spacing="0">Windows OCR</text>
-<text x="240" y="234" fill="#82c4ff" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">73.84%</text>
-<text x="444" y="233" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">127/172</text>
-<rect x="240" y="246" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="240" y="246" width="150.63" height="7" fill="#82c4ff" rx="3.5"/>
-<text x="490" y="234" fill="#5ee2ca" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">86.05%</text>
-<text x="694" y="233" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">148/172</text>
-<rect x="490" y="246" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="490" y="246" width="175.53" height="7" fill="#5ee2ca" rx="3.5"/>
-<text x="790" y="238" fill="#5ee2ca" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0">+12.21</text>
-<text x="929" y="238" fill="#ecf4fd" font-size="20" font-weight="550" text-anchor="middle" letter-spacing="0">23 / 2</text>
-<rect x="32" y="266" width="936" height="1" fill="#2b4257" rx="0"/>
-<text x="32" y="311" fill="#f2f8ff" font-size="22" font-weight="620" text-anchor="start" letter-spacing="0">RapidOCR</text>
-<text x="240" y="306" fill="#82c4ff" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">93.02%</text>
-<text x="444" y="305" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">160/172</text>
-<rect x="240" y="318" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="240" y="318" width="189.77" height="7" fill="#82c4ff" rx="3.5"/>
-<text x="490" y="306" fill="#5ee2ca" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">95.35%</text>
-<text x="694" y="305" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">164/172</text>
-<rect x="490" y="318" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="490" y="318" width="194.51" height="7" fill="#5ee2ca" rx="3.5"/>
-<text x="790" y="310" fill="#5ee2ca" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0">+2.33</text>
-<text x="929" y="310" fill="#ecf4fd" font-size="20" font-weight="550" text-anchor="middle" letter-spacing="0">4 / 0</text>
-<rect x="32" y="338" width="936" height="1" fill="#2b4257" rx="0"/>
-<text x="32" y="383" fill="#f2f8ff" font-size="22" font-weight="620" text-anchor="start" letter-spacing="0">PaddleOCR</text>
-<text x="240" y="378" fill="#82c4ff" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">95.35%</text>
-<text x="444" y="377" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">164/172</text>
-<rect x="240" y="390" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="240" y="390" width="194.51" height="7" fill="#82c4ff" rx="3.5"/>
-<text x="490" y="378" fill="#5ee2ca" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">96.51%</text>
-<text x="694" y="377" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">166/172</text>
-<rect x="490" y="390" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="490" y="390" width="196.88" height="7" fill="#5ee2ca" rx="3.5"/>
-<text x="790" y="382" fill="#5ee2ca" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0">+1.16</text>
-<text x="929" y="382" fill="#ecf4fd" font-size="20" font-weight="550" text-anchor="middle" letter-spacing="0">2 / 0</text>
-<rect x="32" y="410" width="936" height="1" fill="#2b4257" rx="0"/>
-<text x="32" y="455" fill="#f2f8ff" font-size="22" font-weight="620" text-anchor="start" letter-spacing="0">Tesseract.js</text>
-<text x="240" y="450" fill="#82c4ff" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">43.60%</text>
-<text x="444" y="449" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">75/172</text>
-<rect x="240" y="462" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="240" y="462" width="88.95" height="7" fill="#82c4ff" rx="3.5"/>
-<text x="490" y="450" fill="#5ee2ca" font-size="24" font-weight="650" text-anchor="start" letter-spacing="0">80.81%</text>
-<text x="694" y="449" fill="#c1d2df" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">139/172</text>
-<rect x="490" y="462" width="204" height="7" fill="#344c60" rx="3.5"/>
-<rect x="490" y="462" width="164.86" height="7" fill="#5ee2ca" rx="3.5"/>
-<text x="790" y="454" fill="#5ee2ca" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="0">+37.21</text>
-<text x="929" y="454" fill="#ecf4fd" font-size="20" font-weight="550" text-anchor="middle" letter-spacing="0">68 / 4</text>
-<rect x="32" y="481" width="936" height="1" fill="#2b4257" rx="0"/>
-<text x="32" y="514" fill="#b9ccdd" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">Hit rate = whole-image phrase matches / 172. Bars run from 0 to 100%. Change is in percentage points.</text>
+<text x="72" y="45" fill="#83e4d9" font-size="17" text-anchor="start" font-weight="650" letter-spacing="1">ADAPTIVE OCR CORRECTOR   /   LITE 0.3.0</text>
+<text x="1048" y="45" fill="#c0d2e2" font-size="17" text-anchor="end" font-weight="620" letter-spacing="0.7">02   /   STANDARD 3×</text>
+<text x="32" y="94" fill="#f3f8fe" font-size="33" text-anchor="start" font-weight="700" letter-spacing="0">What did 3× Standard recover or lose?</text>
+<text x="32" y="129" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="500" letter-spacing="0">15 screenshots · 172 English targets per cell · Matches before → after, with gains and losses below</text>
+<rect x="20" y="154" width="1040" height="46" rx="8" fill="#1a334a"/>
+<text x="34" y="185" fill="#c0d2e2" font-size="19" text-anchor="start" font-weight="650" letter-spacing="0">Input size</text>
+<text x="290" y="185" fill="#8ecaff" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0">Windows OCR</text>
+<text x="506" y="185" fill="#ffc089" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0">RapidOCR</text>
+<text x="722" y="185" fill="#c9b3ff" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0">PaddleOCR</text>
+<text x="938" y="185" fill="#ffacc7" font-size="21" text-anchor="middle" font-weight="650" letter-spacing="0">Tesseract.js</text>
+<text x="34" y="263" fill="#f3f8fe" font-size="20" text-anchor="start" font-weight="630" letter-spacing="0">100% original</text>
+<text x="290" y="247" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">127 → 148</text>
+<text x="278" y="280" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+23</text>
+<text x="290" y="280" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="302" y="280" fill="#ffae79" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">−2</text>
+<text x="506" y="247" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">160 → 164</text>
+<text x="494" y="280" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+4</text>
+<text x="506" y="280" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="518" y="280" fill="#c0d2e2" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">0</text>
+<text x="722" y="247" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">164 → 166</text>
+<text x="710" y="280" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+2</text>
+<text x="722" y="280" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="734" y="280" fill="#c0d2e2" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">0</text>
+<text x="938" y="247" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">75 → 139</text>
+<text x="926" y="280" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+68</text>
+<text x="938" y="280" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="950" y="280" fill="#ffae79" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">−4</text>
+<rect x="32" y="312" width="1016" height="1" rx="0" fill="#25435a"/>
+<text x="34" y="367" fill="#f3f8fe" font-size="20" text-anchor="start" font-weight="630" letter-spacing="0">75% of original</text>
+<text x="290" y="351" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">31 → 118</text>
+<text x="278" y="384" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+87</text>
+<text x="290" y="384" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="302" y="384" fill="#c0d2e2" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">0</text>
+<text x="506" y="351" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">158 → 160</text>
+<text x="494" y="384" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+6</text>
+<text x="506" y="384" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="518" y="384" fill="#ffae79" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">−4</text>
+<text x="722" y="351" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">155 → 158</text>
+<text x="710" y="384" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+6</text>
+<text x="722" y="384" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="734" y="384" fill="#ffae79" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">−3</text>
+<text x="938" y="351" fill="#f3f8fe" font-size="26" text-anchor="middle" font-weight="650" letter-spacing="0" data-stat="matches">30 → 120</text>
+<text x="926" y="384" fill="#5de4c7" font-size="20" text-anchor="end" font-weight="600" letter-spacing="0" data-stat="gain">+93</text>
+<text x="938" y="384" fill="#7e97aa" font-size="18" text-anchor="middle" font-weight="500" letter-spacing="0">/</text>
+<text x="950" y="384" fill="#ffae79" font-size="20" text-anchor="start" font-weight="600" letter-spacing="0" data-stat="loss">−3</text>
+<rect x="32" y="416" width="1016" height="1" rx="0" fill="#38556a"/>
+<text x="32" y="447" fill="#c0d2e2" font-size="18" text-anchor="start" font-weight="500" letter-spacing="0">+ Found only after enhancement.  − Found only before. A hit is a full phrase in the image’s OCR output.</text>
+<text x="32" y="478" fill="#c0d2e2" font-size="18" text-anchor="start" font-weight="500" letter-spacing="0">100% is the published size. 75% scales both dimensions. Higher match counts are better.</text>
 </g>
 </svg>
