@@ -29,9 +29,14 @@ def exercise():
         print("Windows OCR compared both images in the live window", flush=True)
     app.engine.current(gui.ENGINES.index("tesseract"))
     app.engine.event_generate("<<ComboboxSelected>>")
+    # Changing the target reprocesses any open image. Wait for that preview
+    # before replacing it, just as the desktop's busy overlay requires.
+    yield
+    assert app.engine_key == "tesseract"
     app.load(Image.new("RGB", (110, 34), "white"))
     yield
-    assert app.actual_mode == "light" and app.buttons["read"].instate(["disabled"])
+    assert app.image.size == (110, 34) and app.actual_mode == "light"
+    assert app.buttons["read"].instate(["disabled"])
     output = Path.cwd() / "auto.png"
     app.destination = lambda name: output  # Bypass only the native file picker.
     app.buttons["save_image"].invoke()
