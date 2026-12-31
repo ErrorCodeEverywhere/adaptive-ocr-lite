@@ -1,24 +1,26 @@
 # Adaptive OCR Corrector Lite
 
-**为现有 OCR 引擎放大优化小字截图，并排对比识别结果，或结合个人词库快速校对错字。**
+**放大截图里的小字，看看识别结果有什么变化。** Lite 可以用 Windows OCR 或 RapidOCR 对比增强前后的识别结果，也能导出 PNG 给其他引擎。粘贴已有文字，还可以用个人词库校对。
 
-[English](README.md) · [v1.0.0 下载页](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) · [版本记录](CHANGELOG.md) · [许可条款（MITNC-1.0）](LICENSE)
+**1.0.0** · 稳定版 · 功能已冻结 · 桌面版需 Python 3.9+ 和 Tk · [English](README.md)
 
-Adaptive OCR Corrector Lite 配合你已经在用的 OCR（Windows OCR、RapidOCR、PaddleOCR、Tesseract.js 等）使用，不捆绑体积庞大的识别模型。提供轻量图形界面、命令行和 Python 库，首次打开即可用内置示例体验文字校对，无需先配图片或 OCR 引擎。
+**安装桌面版**　[Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Python wheel][wheel] · [源码 tar.gz][source] · [校验值][hashes] · [全部文件][release]
 
-**快速导航：** [实测效果](#实测效果) · [安装图形界面](#安装图形界面) · [试用内置示例](#试用内置示例) · [Python 库与命令行](#python-库与命令行)
+[试用内置示例](#试用内置示例) · [Python 与命令行](#python-库与命令行) · [版本记录](CHANGELOG.md) · [许可](LICENSE)
+
+> 单张截图和短文本用 Lite。批处理、项目词库或自带 Python 的 Windows 安装包，请看 [完整版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/blob/main/README.zh-CN.md)。 [版本对照](#怎么选版本)
 
 ## 实测效果
 
-小字或缩小后的软件截图常导致 OCR 漏字或粘连。我们在 15 张软件截图、预先选定的 172 个英文词与短语上测试了同一引擎在 Lite 增强前后的整图命中率，轻量引擎在 75% 缩放截图上的提升尤为明显：
-
-- **Windows OCR（75% 尺寸）：** `18.02% → 68.60%`（提升 50.58 个百分点，**3× 标准**将命中数从 31 项提高到 118 项）。
-- **Tesseract.js（75% 尺寸）：** `17.44% → 74.42%`（提升 56.98 个百分点，**4× 轻锐化**将命中数从 30 项提高到 128 项）。
-- **RapidOCR 与 PaddleOCR：** 原尺寸下已分别命中 160 和 164 项；在 75% 缩放图上，**4× 锐化**（RapidOCR，161 项）和 **2× 放大**（PaddleOCR，159 项）可找回部分漏字。
+图表记录的是 **Lite 0.3.0** 的实测结果。[1.0.0](CHANGELOG.md#100) 默认使用自动推荐。测试在 15 张软件截图中预选了 172 个英文词和短语，分别在原尺寸和宽高缩至 75% 时计算命中率（识别出的目标数 ÷ 172）。
 
 ![同一引擎原生识别与 Lite 最佳模式的命中率，每组 172 项。原尺寸下 Windows OCR 从 73.84% 到 86.05%，RapidOCR 从 93.02% 到 95.35%，PaddleOCR 从 95.35% 到 96.51%，Tesseract.js 从 43.60% 到 81.40%。缩至 75% 后依次为 18.02% 到 68.60%、91.86% 到 93.60%、90.12% 到 92.44%、17.44% 到 74.42%。](docs/results/comparison-zh.svg)
 
 *说明：* 上图比较的是各引擎原生识别（蓝色）与这批测试中的最佳单模式（绿色）。**自动推荐**会根据目标引擎和图片宽高为每张图选择单一档位（Tesseract.js 默认从 `4× 轻锐化` 起步，其他目标从 `3× 标准` 起步；大图自动降档，PaddleOCR 限制长边不超过 4,000 像素），具体效果仍随截图内容变化。编号、符号、单位与小数点建议对照原图核对。
+
+- **Windows OCR（75% 尺寸）：** `18.02% → 68.60%`（提升 50.58 个百分点，**3× 标准**将命中数从 31 项提高到 118 项）。
+- **Tesseract.js（75% 尺寸）：** `17.44% → 74.42%`（提升 56.98 个百分点，**4× 轻锐化**将命中数从 30 项提高到 128 项）。
+- **RapidOCR 与 PaddleOCR：** 原尺寸下已分别命中 160 和 164 项；在 75% 缩放图上，**4× 锐化**（RapidOCR，161 项）和 **2× 放大**（PaddleOCR，159 项）可找回部分漏字。
 
 <details>
 <summary>展开查看全部四种模式对比与 15 张软件截图明细</summary>
@@ -48,6 +50,19 @@ Adaptive OCR Corrector Lite 配合你已经在用的 OCR（Windows OCR、RapidOC
 
 </details>
 
+## 怎么选版本
+
+| 你想做什么 | 建议版本 | 怎么开始 |
+|---|---|---|
+| Windows 上不想另装 Python | [完整版 1.1.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/blob/main/README.zh-CN.md) | 下载 x64 便携安装包，自带 Python。 |
+| 处理多栏文档或批量核对编号 | [完整版 1.1.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/blob/main/README.zh-CN.md) | 按区域重读，分项目维护词库，保存批次进度。 |
+| 比较截图读数或校对短文本 | [Lite 1.0.0](#安装图形界面) | 对照增强前后的读数，或用个人词库改错。 |
+| 在 Mac 或 Linux 上用图形界面 | [Lite 1.0.0](#安装图形界面) | 按系统运行安装命令，需 Python 3.9+ 和 Tk。 |
+
+**两版都能**导出增强图片、校对已有文字，也都提供 Python 接口。要从图片中读出文字，还需配合兼容的 OCR 引擎。
+
+**如何看图表**　Lite 统计截图中命中的词和短语，完整版统计整页字符得分。样本和指标不同，不能直接比较两版的百分比。
+
 ## 工作方式
 
 1. **选择目标 OCR**，默认保持 **自动推荐**。
@@ -57,7 +72,9 @@ Adaptive OCR Corrector Lite 配合你已经在用的 OCR（Windows OCR、RapidOC
 
 ## 安装图形界面
 
-下方步骤会在个人目录创建独立的 `ocr-lite-env` 虚拟环境，下载并校验 `v1.0.0` 安装包的 SHA-256 哈希，然后启动图形界面。需要 Python 3.9+ 及 Tk 支持。
+Lite 1.0.0 通过 Python 安装，不提供独立 EXE。先安装 Python 3.9+ 和 Tk，再选择 [Windows](#windows)、[macOS](#macos) 或 [Linux](#linux)。下方命令会在个人目录创建独立的 `ocr-lite-env` 环境，下载并校验 wheel，安装所需组件并启动图形界面。
+
+手动下载可选 [wheel][wheel] 或[源码压缩包][source]。请对照 [SHA-256 清单][hashes] 核验。仅安装 wheel 时，桌面功能还需要额外依赖。
 
 *（从 `0.3.0` 升级：先关闭 Lite，重新执行对应平台的安装命令即可，个人词库会自动保留；如需为此前保存的引擎启用自动推荐，手动选一次 **自动推荐** 即可。）*
 
@@ -175,3 +192,8 @@ python -m adaptive_ocr_lite gui
 - **测试验证：** 本地运行 `python -m unittest discover -s tests -v`，跨平台运行记录见 [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/workflows/verify.yml)。
 - **维护状态：** `1.0` 为稳定版本，功能集已冻结，后续仅聚焦兼容性与严重缺陷修复。
 - **许可条款：** 本项目自有代码与文档按 [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）源码可用许可提供，包含主体排除与下游传递条款；第三方依赖和外部 OCR 模型保留各自许可。实现、测试与文档编写均使用了 AI 工具辅助。
+
+[release]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0
+[wheel]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl
+[source]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0.tar.gz
+[hashes]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/SHA256SUMS.txt

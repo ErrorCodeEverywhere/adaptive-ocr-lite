@@ -1,24 +1,26 @@
 # Adaptive OCR Corrector Lite
 
-**Upscale small-text screenshots for your existing OCR engine, compare readings side by side, and review copied text with a personal dictionary.**
+**Enlarge small text in a screenshot and compare the readings before and after.** Lite can run the comparison with Windows OCR or RapidOCR, or save a PNG for another engine. You can also paste text and review it with a personal dictionary.
 
-[简体中文](README.zh-CN.md) · [v1.0.0 Release](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0) · [Changelog](CHANGELOG.md) · [Licence (MITNC-1.0)](LICENSE)
+**1.0.0** · Stable · Maintenance only · Desktop requires Python 3.9+ and Tk · [简体中文](README.zh-CN.md)
 
-Adaptive OCR Corrector Lite works alongside the OCR engine you already use—Windows OCR, RapidOCR, PaddleOCR, or Tesseract.js—without bundling heavy OCR models. It ships as a lightweight desktop app, CLI, and Python library, and you can test text review immediately using the built-in example.
+**Install the desktop app** · [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Python wheel][wheel] · [Source tar.gz][source] · [SHA-256][hashes] · [All files][release]
 
-**Jump to:** [Benchmark results](#benchmark-results) · [Install desktop app](#install-the-desktop-app) · [Try the example](#try-the-example) · [Python library & CLI](#python-library--cli)
+[Try the example](#try-the-example) · [Python & CLI](#python-library--cli) · [Changelog](CHANGELOG.md) · [Licence](LICENSE)
+
+> Start with Lite for screenshots and short text. For batches, project dictionaries or a Windows installer that includes Python, choose the [full edition](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector). [Compare editions](#choose-an-edition)
 
 ## Benchmark results
 
-Small UI screenshots frequently cause OCR engines to drop characters or merge words. On 15 software screenshots (172 pre-selected English words and phrases), preprocessing the same input with Lite significantly improved phrase recall for lightweight engines—especially on 75%-scale captures:
-
-- **Windows OCR (75% size):** `18.02% → 68.60%` (+50.58 percentage points; 31 → 118 / 172 matches with **3× Standard**).
-- **Tesseract.js (75% size):** `17.44% → 74.42%` (+56.98 percentage points; 30 → 128 / 172 matches with **4× Light sharpen**).
-- **RapidOCR & PaddleOCR:** Strong at 100% original size (160 and 164 / 172 unenhanced); on 75% captures, **4× Sharpen** (RapidOCR, 161) and **2× Large** (PaddleOCR, 159) recovered missed phrases.
+The charts show **Lite 0.3.0**. [Version 1.0.0](CHANGELOG.md#100) defaults to Auto. We tested 15 screenshots at their original size and at 75% of the original width and height. The hit rate is the number of selected words and phrases found in the output divided by 172, the total number of targets.
 
 ![OCR alone versus the best Lite mode, 172 targets per row. At full size, Windows OCR rose from 73.84% to 86.05%, RapidOCR from 93.02% to 95.35%, PaddleOCR from 95.35% to 96.51% and Tesseract.js from 43.60% to 81.40%. At 75% size, the same readers went from 18.02% to 68.60%, 91.86% to 93.60%, 90.12% to 92.44% and 17.44% to 74.42%.](docs/results/comparison-en.svg)
 
 *Note:* The chart compares each engine alone (blue) against its best single Lite mode on this 172-phrase benchmark (green). **Auto** mode picks one preset per image based on target engine and dimensions (`4× Light sharpen` for Tesseract.js, `3× Standard` for other targets, stepping down automatically for large images and capping PaddleOCR at a 4,000 px long edge), so individual results vary by screenshot. Always double-check identifiers, symbols, and numbers against the original image.
+
+- **Windows OCR (75% size):** `18.02% → 68.60%` (+50.58 percentage points; 31 → 118 / 172 matches with **3× Standard**).
+- **Tesseract.js (75% size):** `17.44% → 74.42%` (+56.98 percentage points; 30 → 128 / 172 matches with **4× Light sharpen**).
+- **RapidOCR & PaddleOCR:** Strong at 100% original size (160 and 164 / 172 unenhanced); on 75% captures, **4× Sharpen** (RapidOCR, 161) and **2× Large** (PaddleOCR, 159) recovered missed phrases.
 
 <details>
 <summary>Full 4-mode comparison & per-application breakdown (15 screenshots, 172 targets)</summary>
@@ -48,6 +50,19 @@ Each cell shows **unenhanced → Lite 3× Standard** phrase matches (out of Targ
 
 </details>
 
+## Choose an edition
+
+| What you need | Choose | How to get started |
+|---|---|---|
+| Windows without Python setup | [Full 1.1.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector) | Download the portable x64 installer. It includes Python. |
+| Multi-column pages or batches | [Full 1.1.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector) | Reread regions, keep project dictionaries and save batch progress. |
+| Screenshot or short text | [Lite 1.0.0](#install-the-desktop-app) | Compare the two readings or apply edits from a personal dictionary. |
+| macOS or Linux desktop | [Lite 1.0.0](#install-the-desktop-app) | Follow the steps for your OS with Python 3.9+ and Tk. |
+
+**Both editions** can export a prepared image or review existing text. Both have a Python API. Reading text from images requires a compatible OCR engine.
+
+**Reading the charts.** Lite counts phrase matches in screenshots. The full edition scores characters on whole pages. The samples and metrics differ, so the percentages cannot tell you which edition is more accurate.
+
 ## How it works
 
 1. **Choose your OCR target** and leave **Auto (recommended)** selected.
@@ -57,7 +72,9 @@ Each cell shows **unenhanced → Lite 3× Standard** phrase matches (out of Targ
 
 ## Install the desktop app
 
-Each platform below creates an isolated virtual environment (`ocr-lite-env`) in your home folder, verifies the `v1.0.0` release wheel SHA-256 checksum, and launches the desktop UI. Requires Python 3.9+ with Tk.
+Lite 1.0.0 ships as a Python package. To run its desktop app, install Python 3.9+ with Tk, then follow the [Windows](#windows), [macOS](#macos) or [Linux](#linux) steps. The commands create a separate `ocr-lite-env` environment in your home folder, verify the wheel, install the desktop dependencies and launch Lite.
+
+For a manual download, choose the [wheel][wheel] or [source archive][source] and check the [SHA-256 list][hashes]. The wheel alone does not include the desktop dependencies.
 
 *(Upgrading from `0.3.0`? Close Lite, rerun the install command below, and reopen—your personal dictionary is kept. Select **Auto** once if you want Auto enabled for your previously saved reader.)*
 
@@ -174,3 +191,8 @@ adaptive-ocr-lite gui
 - **Verification:** Run `python -m unittest discover -s tests -v` locally, or inspect cross-platform runs in [GitHub Actions](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/actions/workflows/verify.yml).
 - **Maintenance:** `1.0` is the stable release; the feature set is frozen, with maintenance focused on compatibility and serious defect fixes.
 - **Licence:** First-party code and documentation are **source-available** under [MIT + NO CLAUDE 1.0](LICENSE) (`LicenseRef-MITNC-1.0`), which includes an entity exclusion and downstream notice terms. Third-party packages and OCR models retain their own licences. AI tools assisted with implementation, testing, and documentation.
+
+[release]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/tag/v1.0.0
+[wheel]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0-py3-none-any.whl
+[source]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/adaptive_ocr_lite-1.0.0.tar.gz
+[hashes]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite/releases/download/v1.0.0/SHA256SUMS.txt
